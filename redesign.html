@@ -1,0 +1,402 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Website Redesign Showcase — Before vs After</title>
+
+  <style>
+    :root{
+      --cream:#F7F0E6;
+      --khaki:#E7D8C2;
+      --sand:#DCC8A8;
+      --ink:#241A12;
+      --muted:#5D4B3D;
+      --gold1:#F3D79A;
+      --gold2:#B8892F;
+      --gold3:#FFF1C9;
+      --border: rgba(36,26,18,.18);
+      --glass: rgba(255,255,255,.45);
+      --shadow: 0 18px 60px rgba(36,26,18,.18);
+      --radius: 18px;
+      --ease: cubic-bezier(.2,.8,.2,1);
+    }
+
+    *{ box-sizing: border-box; }
+
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(900px 700px at 20% 0%, rgba(184,137,47,.18), rgba(184,137,47,0) 60%),
+        radial-gradient(700px 500px at 85% 10%, rgba(255,241,201,.70), rgba(255,241,201,0) 55%),
+        linear-gradient(180deg, var(--cream), var(--khaki) 60%, var(--sand));
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    /* soft glossy overlay */
+    body::before{
+      content:"";
+      position: fixed;
+      inset: 0;
+      pointer-events:none;
+      opacity: .55;
+      background:
+        radial-gradient(600px 240px at 30% 10%, rgba(255,255,255,.60), rgba(255,255,255,0) 65%),
+        radial-gradient(560px 220px at 80% 20%, rgba(255,255,255,.45), rgba(255,255,255,0) 60%),
+        repeating-linear-gradient(90deg, rgba(255,255,255,.35) 0 1px, rgba(255,255,255,0) 1px 4px);
+      mix-blend-mode: soft-light;
+      z-index:0;
+    }
+
+    .wrap{
+      max-width: 1200px;
+      margin: auto;
+      padding: 28px 18px 48px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .gold{
+      background: linear-gradient(120deg, var(--gold3), var(--gold2), var(--gold1));
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shine 8s linear infinite;
+    }
+    @keyframes shine{ to { background-position: 200% center; } }
+
+    header{
+      display:flex;
+      align-items:flex-start;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 22px;
+      padding: 18px 18px 20px;
+      border: 1px solid rgba(36,26,18,.12);
+      background: rgba(255,255,255,.35);
+      backdrop-filter: blur(14px);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow:hidden;
+    }
+
+    header::after{
+      content:"";
+      position:absolute;
+      inset: -2px;
+      pointer-events:none;
+      background: linear-gradient(135deg, rgba(255,241,201,.75), rgba(255,241,201,0) 45%);
+      opacity: .85;
+    }
+
+    .header-left{
+      position: relative;
+      z-index:2;
+    }
+
+    h1{
+      margin:0;
+      font-size: clamp(1.75rem, 4vw, 2.6rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+    }
+
+    p{
+      margin: 10px 0 0;
+      color: var(--muted);
+      max-width: 72ch;
+      font-size: 1rem;
+      line-height: 1.55;
+    }
+
+    .controls{
+      position: relative;
+      z-index:2;
+      display:flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items:center;
+      justify-content: flex-end;
+      margin-top: 4px;
+    }
+
+    .btn{
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(36,26,18,.18);
+      background: rgba(255,255,255,.45);
+      color: var(--ink);
+      cursor:pointer;
+      transition: transform .22s var(--ease), border-color .22s var(--ease), box-shadow .22s var(--ease);
+      font-weight: 650;
+      font-size: .92rem;
+      box-shadow: 0 10px 28px rgba(36,26,18,.08);
+    }
+    .btn:hover{
+      transform: translateY(-2px);
+      border-color: rgba(184,137,47,.55);
+      box-shadow: 0 16px 40px rgba(36,26,18,.14);
+    }
+
+    .btn.primary{
+      background: linear-gradient(135deg, rgba(255,241,201,.90), rgba(184,137,47,.90));
+      border-color: rgba(184,137,47,.20);
+      color: #20140C;
+    }
+
+    .layout{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .panel{
+      border-radius: var(--radius);
+      overflow:hidden;
+      background: rgba(255,255,255,.38);
+      border: 1px solid rgba(36,26,18,.12);
+      box-shadow: var(--shadow);
+      min-height: 72vh;
+      display:flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    /* glossy highlight inside panels */
+    .panel::before{
+      content:"";
+      position:absolute;
+      inset: 0;
+      background: radial-gradient(500px 220px at 25% 0%, rgba(255,241,201,.65), rgba(255,241,201,0) 55%);
+      pointer-events:none;
+      opacity: .6;
+    }
+
+    .panel-head{
+      position: relative;
+      z-index: 2;
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(36,26,18,.12);
+      background: rgba(255,255,255,.35);
+      display:flex;
+      justify-content: space-between;
+      align-items:center;
+      gap: 12px;
+    }
+
+    .tag{
+      display:inline-flex;
+      align-items:center;
+      gap: 10px;
+      font-weight: 750;
+      font-size: .92rem;
+      letter-spacing: .02em;
+    }
+
+    .dot{
+      width: 10px; height: 10px;
+      border-radius: 99px;
+      background: linear-gradient(135deg, var(--gold3), var(--gold2));
+      box-shadow: 0 0 0 6px rgba(184,137,47,.14);
+    }
+
+    iframe{
+      width: 100%;
+      height: 100%;
+      border: 0;
+      flex: 1;
+      background: white;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Single-view mode */
+    .single .layout{ grid-template-columns: 1fr; }
+    .single .panel.hide{ display:none; }
+
+    /* Modal fullscreen */
+    .modal{
+      position: fixed;
+      inset: 0;
+      display:none;
+      place-items:center;
+      background: rgba(36,26,18,.55);
+      z-index: 100;
+      padding: 18px;
+      backdrop-filter: blur(10px);
+    }
+    .modal[open]{ display:grid; }
+
+    .dialog{
+      width: min(1200px, 100%);
+      height: min(86vh, 840px);
+      border-radius: 20px;
+      overflow:hidden;
+      border: 1px solid rgba(255,255,255,.45);
+      background: rgba(255,255,255,.55);
+      box-shadow: 0 45px 140px rgba(36,26,18,.45);
+      display:flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .dialog::before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background: linear-gradient(135deg, rgba(255,241,201,.80), rgba(255,241,201,0) 55%);
+      opacity: .85;
+      pointer-events:none;
+    }
+
+    .dialog-head{
+      position: relative;
+      z-index:2;
+      padding: 12px 14px;
+      display:flex;
+      justify-content: space-between;
+      align-items:center;
+      gap: 12px;
+      border-bottom: 1px solid rgba(36,26,18,.14);
+      background: rgba(255,255,255,.45);
+      backdrop-filter: blur(14px);
+    }
+
+    .close{
+      border-radius: 14px;
+      border: 1px solid rgba(36,26,18,.18);
+      background: rgba(255,255,255,.55);
+      color: var(--ink);
+      padding: 10px 12px;
+      cursor:pointer;
+      font-weight: 800;
+      transition: transform .22s var(--ease);
+    }
+    .close:hover{ transform: translateY(-1px); }
+
+    /* Mobile */
+    @media (max-width: 880px){
+      header{ flex-direction: column; }
+      .controls{ justify-content: flex-start; }
+      .layout{ grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <div class="header-left">
+        <h1 class="gold">Website Redesign Showcase — Before vs After</h1>
+        <p>
+          A premium redesign portfolio piece: showing a clearer structure, stronger hierarchy,
+          and a more modern conversion-focused layout.
+        </p>
+      </div>
+
+      <div class="controls">
+        <button class="btn" id="btnBoth">Show Both</button>
+        <button class="btn" id="btnBefore">Before Only</button>
+        <button class="btn" id="btnAfter">After Only</button>
+        <button class="btn primary" id="btnFullscreen">Fullscreen (After)</button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <!-- BEFORE -->
+      <section class="panel" id="panelBefore">
+        <div class="panel-head">
+          <div class="tag"><span class="dot"></span> BEFORE</div>
+          <button class="btn" data-open="before">Open</button>
+        </div>
+        <iframe src="indexfirstsample.html" title="Before version"></iframe>
+      </section>
+
+      <!-- AFTER -->
+      <section class="panel" id="panelAfter">
+        <div class="panel-head">
+          <div class="tag"><span class="dot"></span> AFTER</div>
+          <button class="btn" data-open="after">Open</button>
+        </div>
+        <iframe src="index.html" title="After version"></iframe>
+      </section>
+    </div>
+  </div>
+
+  <!-- Fullscreen modal -->
+  <div class="modal" id="modal">
+    <div class="dialog">
+      <div class="dialog-head">
+        <strong id="modalTitle" class="gold">Preview</strong>
+        <button class="close" id="closeModal">✕ Close</button>
+      </div>
+      <iframe id="modalFrame" src="" title="Fullscreen preview"></iframe>
+    </div>
+  </div>
+
+  <script>
+    const body = document.body;
+    const panelBefore = document.getElementById('panelBefore');
+    const panelAfter  = document.getElementById('panelAfter');
+
+    // View toggles
+    document.getElementById('btnBoth').onclick = () => {
+      body.classList.remove('single');
+      panelBefore.classList.remove('hide');
+      panelAfter.classList.remove('hide');
+    };
+
+    document.getElementById('btnBefore').onclick = () => {
+      body.classList.add('single');
+      panelBefore.classList.remove('hide');
+      panelAfter.classList.add('hide');
+    };
+
+    document.getElementById('btnAfter').onclick = () => {
+      body.classList.add('single');
+      panelAfter.classList.remove('hide');
+      panelBefore.classList.add('hide');
+    };
+
+    // Modal logic
+    const modal = document.getElementById('modal');
+    const modalFrame = document.getElementById('modalFrame');
+    const modalTitle = document.getElementById('modalTitle');
+
+    function openModal(src, title){
+      modal.setAttribute('open','');
+      modalFrame.src = src;
+      modalTitle.textContent = title;
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(){
+      modal.removeAttribute('open');
+      modalFrame.src = '';
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('closeModal').onclick = closeModal;
+    modal.addEventListener('mousedown', (e) => { if(e.target === modal) closeModal(); });
+    document.addEventListener('keydown', (e) => { if(e.key === 'Escape') closeModal(); });
+
+    // Fullscreen default = AFTER
+    document.getElementById('btnFullscreen').onclick = () =>
+      openModal('index.html', 'AFTER (Fullscreen)');
+
+    // Open per panel
+    document.querySelectorAll('[data-open]').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const which = btn.getAttribute('data-open');
+        if(which === 'before') openModal('indexfirstsample.html', 'BEFORE (Fullscreen)');
+        if(which === 'after')  openModal('index.html', 'AFTER (Fullscreen)');
+      });
+    });
+  </script>
+</body>
+</html>
+ 

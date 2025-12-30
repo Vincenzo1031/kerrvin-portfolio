@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Executive Virtual Assistant</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background: #0b0d10;
+    color: #e5e5e5;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 20px;
+}
+
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+    margin: 0;
+}
+
+/* Gold text */
+.gold {
+    background: linear-gradient(120deg, #f5d48f, #c8a24a, #f5d48f);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: goldShine 6s linear infinite;
+}
+
+@keyframes goldShine {
+    from { background-position: 0% center; }
+    to { background-position: 200% center; }
+}
+
+/* Navigation */
+nav {
+    position: sticky;
+    top: 0;
+    background: rgba(11,13,16,0.95);
+    border-bottom: 1px solid #1c1f26;
+    padding: 20px 0;
+    z-index: 100;
+}
+
+nav .logo {
+    font-size: 1.6em;
+    font-weight: 700;
+}
+
+nav a {
+    color: #c9c9c9;
+    margin-left: 30px;
+    text-decoration: none;
+    position: relative;
+}
+
+nav a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0%;
+    height: 2px;
+    background: linear-gradient(135deg, #f5d48f, #c8a24a);
+    transition: width 0.3s ease;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+/* Hero */
+#hero {
+    padding: 140px 0 100px;
+    background: radial-gradient(circle at top, #141824, #0b0d10);
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 50px;
+    align-items: center;
+}
+
+#hero h1 {
+    font-size: 3.2em;
+    margin-bottom: 20px;
+}
+
+#hero p {
+    font-size: 1.15em;
+    color: #cfcfcf;
+    margin-bottom: 30px;
+}
+
+/* Button */
+.btn {
+    padding: 16px 34px;
+    border: 1px solid #c8a24a;
+    background: transparent;
+    color: #f5d48f;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.4s ease;
+}
+
+.btn:hover {
+    background: linear-gradient(135deg, #f5d48f, #c8a24a);
+    color: #0b0d10;
+    box-shadow: 0 0 25px rgba(200,162,74,0.35);
+    transform: translateY(-2px);
+}
+
+/* Photo */
+.premium-photo {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 10px;
+    filter: grayscale(100%);
+    transition: all 0.6s ease;
+}
+
+.premium-photo:hover {
+    filter: grayscale(0%);
+    box-shadow: 0 0 35px rgba(200,162,74,0.35);
+}
+
+/* Sections */
+section {
+    padding: 90px 0;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.section-title h2 {
+    font-size: 2.4em;
+}
+
+/* Cards */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+    gap: 30px;
+}
+
+.card {
+    background: #10131a;
+    padding: 35px;
+    border: 1px solid #1f2330;
+    border-radius: 8px;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s ease;
+}
+
+.card.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.card:hover {
+    border-color: #c8a24a;
+}
+
+/* CTA & Contact */
+#cta {
+    text-align: center;
+    background: linear-gradient(180deg, #10131a, #0b0d10);
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 1s ease;
+}
+
+#cta.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.contact-box {
+    margin-top: 30px;
+    font-size: 1.05em;
+}
+
+.contact-box a {
+    color: #f5d48f;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.contact-box a:hover {
+    text-decoration: underline;
+}
+
+/* Mission / Vision */
+.mv-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+    gap: 30px;
+    margin-top: 60px;
+}
+
+.mv-card {
+    background: #10131a;
+    padding: 35px;
+    border: 1px solid #1f2330;
+    border-radius: 8px;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 25px;
+    font-size: 0.85em;
+    color: #777;
+    border-top: 1px solid #1c1f26;
+}
+
+/* Animations */
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.9s ease;
+}
+
+.fade-in.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 999;
+}
+
+.modal-content {
+    position: relative;
+    width: 90%;
+    max-width: 900px;
+    height: 80%;
+    margin: auto;
+    top: 10%;
+    background: #0b0d10;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.modal iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 28px;
+    color: #f5d48f;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<div class="container">
+<span class="logo gold">Kerrvin Langitan</span>
+<span style="float:right">
+<a href="#services">Services</a>
+<a href="#why">Why Me</a>
+<a href="#contact">Contact</a>
+</span>
+</div>
+</nav>
+
+<section id="hero">
+<div class="container hero-grid">
+<div>
+<h1 class="gold fade-in">Precision Support for High-Level Leaders</h1>
+<p class="fade-in">
+I partner with leaders who value precision, discretion, and dependable execution.
+</p>
+<button class="btn" onclick="openModal()">Request Private Consultation</button>
+</div>
+<img src="profile.jpg" alt="Executive VA" class="premium-photo fade-in">
+</div>
+</section>
+
+<section id="services">
+<div class="container">
+<div class="section-title">
+<h2 class="gold">Core Services</h2>
+</div>
+<div class="grid">
+<div class="card"><h3>Executive Assistance</h3><p>Calendar, inbox, documentation, coordination.</p></div>
+<div class="card"><h3>Operations & Systems</h3><p>CRM, workflows, reporting, optimization.</p></div>
+<div class="card"><h3>Strategic Support</h3><p>Research, planning, execution.</p></div>
+</div>
+</div>
+</section>
+
+<section id="why">
+<div class="container">
+<div class="section-title">
+<h2 class="gold">Why Work With Me</h2>
+</div>
+<div class="grid">
+<div class="card"><h3>Discretion First</h3><p>Confidentiality and trust at all times.</p></div>
+<div class="card"><h3>Systems Mindset</h3><p>I build clarity, not chaos.</p></div>
+<div class="card"><h3>Proactive Support</h3><p>I anticipate, not react.</p></div>
+</div>
+</div>
+</section>
+
+<section id="cta">
+<div class="container" id="contact">
+<h2 class="gold">Work With Someone You Can Trust</h2>
+<p>Confidential. Reliable. Results-driven.</p>
+
+<div class="contact-box">
+✉️ <a href="mailto:Dmrchnt001@gmail.com">Dmrchnt001@gmail.com</a>
+</div>
+
+<div class="mv-grid">
+<div class="mv-card">
+<h3 class="gold">Mission</h3>
+<p>To provide dependable, detail-driven virtual assistance that helps leaders stay focused on what matters most.</p>
+</div>
+<div class="mv-card">
+<h3 class="gold">Vision</h3>
+<p>To grow into a trusted long-term support partner for founders and executives worldwide.</p>
+</div>
+</div>
+</div>
+</section>
+
+<footer>
+© 2025 Executive Virtual Assistant — All Rights Reserved
+</footer>
+
+<div class="modal" id="calModal">
+<div class="modal-content">
+<span class="close" onclick="closeModal()">&times;</span>
+<iframe src="https://calendly.com/vincenzo001/30min"></iframe>
+</div>
+</div>
+
+<script>
+function openModal() {
+document.getElementById('calModal').style.display = 'block';
+}
+function closeModal() {
+document.getElementById('calModal').style.display = 'none';
+}
+
+const observer = new IntersectionObserver(entries => {
+entries.forEach(entry => {
+if (entry.isIntersecting) entry.target.classList.add('show');
+});
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.fade-in, .card, #cta')
+.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>

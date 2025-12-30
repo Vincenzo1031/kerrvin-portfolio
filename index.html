@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>General Admin VA + Web & Funnel Design — Kerrvin (Vincenzo) Langitan</title>
+  <meta name="description" content="General Admin Virtual Assistant support plus premium Website & Funnel Design. Calm execution, clean systems, and high-converting digital assets." />
+
+  <!-- Fonts (2 max) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500,650,800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #080A0E;
+      --bg2:#0B0F16;
+      --text:#E9ECF2;
+      --muted:#B3BAC7;
+      --muted2:#8C94A3;
+      --border: rgba(255,255,255,.08);
+
+      --gold1:#F6E3A8;
+      --gold2:#C9A24B;
+      --gold3:#FFE8B6;
+
+      --shadow: 0 18px 60px rgba(0,0,0,.55);
+      --shadow2: 0 10px 30px rgba(0,0,0,.40);
+      --radius: 18px;
+
+      --max: 1120px;
+      --pad: clamp(18px, 3vw, 28px);
+      --ease: cubic-bezier(.2,.8,.2,1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body{
+      margin: 0;
+      color: var(--text);
+      background: radial-gradient(1200px 800px at 20% 0%, #12182a 0%, rgba(18,24,42,0) 60%),
+                  radial-gradient(900px 700px at 90% 10%, rgba(201,162,75,.20) 0%, rgba(201,162,75,0) 55%),
+                  linear-gradient(180deg, var(--bg) 0%, var(--bg2) 55%, #070A0F 100%);
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    body::before{
+      content:"";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .08;
+      mix-blend-mode: overlay;
+      background-image:
+        repeating-linear-gradient(0deg, rgba(255,255,255,.06) 0 1px, rgba(0,0,0,0) 1px 3px),
+        repeating-linear-gradient(90deg, rgba(255,255,255,.04) 0 1px, rgba(0,0,0,0) 1px 4px);
+      transform: translateZ(0);
+      z-index: 0;
+    }
+
+    a { color: inherit; }
+    .container{
+      width: 100%;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 var(--pad);
+      position: relative;
+      z-index: 1;
+    }
+
+    .skip-link{
+      position: absolute;
+      left: 12px;
+      top: 10px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: #12182A;
+      border: 1px solid var(--border);
+      color: var(--text);
+      transform: translateY(-140%);
+      transition: transform .25s var(--ease);
+      z-index: 9999;
+    }
+    .skip-link:focus{ transform: translateY(0); outline: none; box-shadow: 0 0 0 3px rgba(201,162,75,.28); }
+
+    .display{
+      font-family: Fraunces, serif;
+      letter-spacing: -0.02em;
+      line-height: 1.08;
+    }
+    h1{ font-size: clamp(2.25rem, 4.8vw, 3.6rem); margin: 0; }
+    h2{ font-size: clamp(1.6rem, 3vw, 2.25rem); margin: 0; }
+    h3{ font-size: 1.05rem; margin: 0; }
+    p{ margin: 0; color: var(--muted); }
+
+    .gold{
+      background: linear-gradient(120deg, var(--gold3), var(--gold2), var(--gold1));
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shine 8s linear infinite;
+    }
+    @keyframes shine { to { background-position: 200% center; } }
+
+    :focus-visible{
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(201,162,75,.32);
+      border-radius: 12px;
+    }
+
+    header{
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(10px);
+      background: rgba(8,10,14,.62);
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap: 10px;
+      text-decoration:none;
+      padding: 8px 10px;
+      border-radius: 14px;
+    }
+    .mark{
+      width: 36px; height: 36px;
+      border-radius: 14px;
+      background: radial-gradient(circle at 30% 30%, rgba(246,227,168,.85), rgba(201,162,75,.35) 55%, rgba(201,162,75,.15) 100%),
+                  linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,0));
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow: 0 10px 28px rgba(0,0,0,.35);
+    }
+    .brand strong{ font-weight: 650; letter-spacing: .01em; }
+    .brand span{
+      display:block;
+      font-size: .82rem;
+      color: var(--muted2);
+      margin-top: 2px;
+    }
+
+    .navlinks{
+      display:flex;
+      align-items:center;
+      gap: 18px;
+    }
+    .navlinks a{
+      text-decoration:none;
+      color: rgba(233,236,242,.82);
+      padding: 10px 10px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      transition: transform .25s var(--ease), background .25s var(--ease), border-color .25s var(--ease);
+      font-size: .95rem;
+    }
+    .navlinks a:hover{
+      background: rgba(255,255,255,.04);
+      border-color: rgba(255,255,255,.08);
+      transform: translateY(-1px);
+    }
+
+    .nav-cta{ display:flex; gap: 10px; align-items:center; }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap: 10px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 1px solid rgba(201,162,75,.55);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,0));
+      color: var(--text);
+      text-decoration:none;
+      font-weight: 600;
+      cursor:pointer;
+      transition: transform .25s var(--ease), box-shadow .25s var(--ease), border-color .25s var(--ease), background .25s var(--ease);
+      box-shadow: 0 12px 40px rgba(0,0,0,.25);
+      user-select:none;
+    }
+    .btn:hover{
+      transform: translateY(-2px);
+      box-shadow: 0 18px 60px rgba(0,0,0,.40);
+      border-color: rgba(246,227,168,.65);
+    }
+    .btn-primary{
+      background: linear-gradient(135deg, rgba(246,227,168,.95), rgba(201,162,75,.85));
+      border-color: rgba(246,227,168,.22);
+      color: #0A0D12;
+      box-shadow: 0 18px 60px rgba(201,162,75,.20);
+    }
+    .btn-primary:hover{ box-shadow: 0 26px 80px rgba(201,162,75,.26); }
+    .btn-ghost{
+      border-color: rgba(255,255,255,.10);
+      color: rgba(233,236,242,.90);
+    }
+
+    section{ padding: clamp(56px, 7vw, 96px) 0; }
+    .section-head{
+      display:flex;
+      align-items:flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+    .kicker{
+      color: rgba(246,227,168,.92);
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      font-size: .75rem;
+    }
+    .lead{
+      margin-top: 10px;
+      max-width: 62ch;
+      color: rgba(233,236,242,.78);
+    }
+
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+      color: rgba(233,236,242,.86);
+      font-size: .92rem;
+      width: fit-content;
+    }
+    .dot{
+      width: 7px; height: 7px; border-radius: 99px;
+      background: radial-gradient(circle, var(--gold3), var(--gold2));
+      box-shadow: 0 0 0 6px rgba(201,162,75,.10);
+    }
+
+    /* Hero */
+    .hero{ padding-top: clamp(40px, 5vw, 70px); }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: clamp(18px, 4vw, 44px);
+      align-items:center;
+    }
+    .hero-copy{ max-width: 66ch; }
+    .hero h1{ margin-top: 14px; }
+    .hero p{
+      margin-top: 14px;
+      font-size: 1.05rem;
+      color: rgba(233,236,242,.78);
+      max-width: 62ch;
+    }
+    .hero-actions{
+      margin-top: 22px;
+      display:flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items:center;
+    }
+
+    .stats{
+      margin-top: 22px;
+      display:flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,.08);
+    }
+    .stat{
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.08);
+      background: rgba(255,255,255,.03);
+      min-width: 160px;
+    }
+    .stat strong{ display:block; font-size: 1.05rem; color: rgba(233,236,242,.92); }
+    .stat span{ display:block; font-size: .9rem; color: var(--muted2); margin-top: 3px; }
+
+    /* Profile card */
+    .hero-card{
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,.10);
+      background:
+        radial-gradient(600px 300px at 30% 10%, rgba(201,162,75,.18), rgba(201,162,75,0) 60%),
+        linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,0));
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+    }
+    .hero-card::after{
+      content:"";
+      position:absolute;
+      inset: -2px;
+      border-radius: inherit;
+      pointer-events:none;
+      background: linear-gradient(180deg, rgba(246,227,168,.16), rgba(255,255,255,0) 40%);
+      opacity: .85;
+    }
+
+    .portrait{
+      height: 420px;
+      padding: 18px;
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+    }
+    .portrait-img{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 16px;
+      display: block;
+      border: 1px solid rgba(255,255,255,.10);
+      box-shadow: 0 18px 60px rgba(0,0,0,.35);
+    }
+    .portrait-label{
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 18px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(8,10,14,.65);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,.12);
+    }
+    .portrait-label strong{
+      display:block;
+      font-size: .95rem;
+      font-weight: 650;
+      color: #E9ECF2;
+    }
+    .portrait-label span{
+      display:block;
+      margin-top: 4px;
+      font-size: .85rem;
+      color: #B3BAC7;
+    }
+
+    /* Cards */
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
+    }
+    .card{
+      grid-column: span 4;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,.10);
+      background:
+        radial-gradient(500px 220px at 10% 0%, rgba(246,227,168,.10), rgba(246,227,168,0) 65%),
+        linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,0));
+      padding: 20px 18px;
+      box-shadow: 0 18px 60px rgba(0,0,0,.25);
+      transition: transform .25s var(--ease), border-color .25s var(--ease), background .25s var(--ease);
+      min-height: 150px;
+    }
+    .card:hover{
+      transform: translateY(-3px);
+      border-color: rgba(246,227,168,.22);
+      background:
+        radial-gradient(520px 240px at 10% 0%, rgba(246,227,168,.14), rgba(246,227,168,0) 65%),
+        linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,0));
+    }
+    .card h3{ color: rgba(233,236,242,.92); font-weight: 650; margin-bottom: 8px; }
+    .card p{ color: rgba(179,186,199,.92); font-size: .95rem; max-width: 52ch; }
+
+    /* Portfolio */
+    .portfolio-head{
+      display:flex;
+      align-items:flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      margin: 18px 0 14px;
+    }
+    .portfolio-actions{
+      display:flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items:center;
+    }
+    .portfolio-grid{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .work{
+      grid-column: span 4;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+      overflow:hidden;
+      box-shadow: 0 18px 60px rgba(0,0,0,.18);
+      transition: transform .25s var(--ease), border-color .25s var(--ease);
+      cursor: pointer;
+      position: relative;
+      min-height: 210px;
+    }
+    .work:hover{
+      transform: translateY(-3px);
+      border-color: rgba(246,227,168,.20);
+    }
+
+    .thumb{
+      height: 140px;
+      background:
+        radial-gradient(140px 120px at 30% 30%, rgba(246,227,168,.18), rgba(246,227,168,0) 70%),
+        radial-gradient(220px 160px at 70% 30%, rgba(201,162,75,.16), rgba(201,162,75,0) 70%),
+        linear-gradient(135deg, rgba(255,255,255,.05), rgba(255,255,255,0));
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      position: relative;
+    }
+
+    .work .meta{ padding: 14px 14px 16px; }
+    .work .meta strong{ display:block; color: rgba(233,236,242,.92); font-weight: 650; }
+    .work .meta span{ display:block; margin-top: 4px; color: rgba(179,186,199,.92); font-size: .92rem; }
+
+    .work .chip{
+      position:absolute;
+      top: 12px;
+      left: 12px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(8,10,14,.55);
+      backdrop-filter: blur(8px);
+      color: rgba(233,236,242,.86);
+      font-size: .78rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    /* Timeline */
+    .timeline{
+      margin-top: 16px;
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.03);
+      overflow:hidden;
+    }
+    .step{
+      display:flex;
+      gap: 14px;
+      padding: 16px 18px;
+      border-top: 1px solid rgba(255,255,255,.08);
+      align-items:flex-start;
+    }
+    .step:first-child{ border-top: none; }
+    .badge{
+      flex: 0 0 auto;
+      width: 34px; height: 34px;
+      border-radius: 14px;
+      display:grid;
+      place-items:center;
+      color: #0A0D12;
+      font-weight: 700;
+      background: linear-gradient(135deg, rgba(246,227,168,.95), rgba(201,162,75,.85));
+      box-shadow: 0 16px 40px rgba(201,162,75,.18);
+    }
+    .step strong{ display:block; color: rgba(233,236,242,.92); }
+    .step span{ display:block; color: rgba(179,186,199,.92); margin-top: 2px; }
+
+    /* FAQ */
+    .faq{
+      margin-top: 16px;
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: var(--radius);
+      overflow:hidden;
+      background: rgba(255,255,255,.03);
+    }
+    details{ border-top: 1px solid rgba(255,255,255,.08); padding: 14px 16px; }
+    details:first-child{ border-top: none; }
+    summary{
+      cursor:pointer;
+      list-style: none;
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      gap: 12px;
+      color: rgba(233,236,242,.90);
+      font-weight: 600;
+    }
+    summary::-webkit-details-marker{ display:none; }
+    .chev{
+      width: 26px; height: 26px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+      display:grid;
+      place-items:center;
+      transition: transform .25s var(--ease);
+    }
+    details[open] .chev{ transform: rotate(180deg); }
+    details p{ margin-top: 10px; color: rgba(179,186,199,.92); }
+
+    /* Contact */
+    .contact{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 14px;
+      align-items: start;
+      margin-top: 16px;
+    }
+    .panel{
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+      padding: 18px;
+    }
+    .contact a.mail{
+      display:inline-flex;
+      margin-top: 10px;
+      color: rgba(246,227,168,.95);
+      text-decoration:none;
+      border-bottom: 1px dashed rgba(246,227,168,.35);
+      padding-bottom: 2px;
+    }
+    .contact a.mail:hover{ border-bottom-color: rgba(246,227,168,.75); }
+
+    .form{ display:grid; gap: 10px; margin-top: 12px; }
+    label{ font-size: .86rem; color: var(--muted2); }
+    input, textarea{
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(8,10,14,.55);
+      color: rgba(233,236,242,.92);
+      padding: 12px 12px;
+      font: inherit;
+      transition: border-color .25s var(--ease), box-shadow .25s var(--ease);
+    }
+    textarea{ min-height: 96px; resize: vertical; }
+    input:focus, textarea:focus{
+      border-color: rgba(246,227,168,.30);
+      box-shadow: 0 0 0 3px rgba(201,162,75,.18);
+      outline: none;
+    }
+    .note{ margin-top: 10px; color: var(--muted2); font-size: .88rem; }
+
+    footer{
+      padding: 24px 0 36px;
+      border-top: 1px solid rgba(255,255,255,.06);
+      color: rgba(140,148,163,.95);
+      font-size: .9rem;
+    }
+    .foot{
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* Reveal */
+    .reveal{
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity .8s var(--ease), transform .8s var(--ease);
+    }
+    .reveal.show{
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Modal */
+    .modal{
+      position: fixed;
+      inset: 0;
+      display: none;
+      place-items: center;
+      background: rgba(0,0,0,.72);
+      z-index: 200;
+      padding: 18px;
+    }
+    .modal[open]{ display: grid; }
+   .dialog{
+  width: min(1200px, 100%);
+  height: min(100vh, 850px);
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(8,10,14,.85);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 40px 140px rgba(0,0,0,.70);
+  overflow: hidden;
+  position: relative;
+}
+
+.dialog header{
+  position: sticky;
+  top: 0;
+  background: rgba(8,10,14,.80);
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  backdrop-filter: blur(10px);
+  padding: 12px 12px;
+  display:flex;
+  align-items:center;
+  justify-content: space-between;
+  gap: 12px;
+  z-index: 2;
+}
+
+.dialog header [data-close]{
+  margin-left: auto; /* ✅ push to the right */
+}
+
+
+    .dialog header strong{ font-weight: 650; }
+    .iconbtn{
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+      color: rgba(233,236,242,.90);
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: transform .25s var(--ease), border-color .25s var(--ease);
+    }
+    .iconbtn:hover{ transform: translateY(-1px); border-color: rgba(246,227,168,.20); }
+
+    /* Calendly iframe (cal modal) */
+    #calModal iframe{
+      width: 100%;
+      height: calc(100% - 54px);
+      border: 0;
+      background: transparent;
+    }
+
+    /* Portfolio modal preview area:
+       - normal mode: padded, scrolls if needed
+       - live mode: iframe fills the modal perfectly */
+    .preview{
+      width: 100%;
+      height: calc(100% - 54px);
+      padding: 18px;
+      overflow: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .preview img{
+      width: 100%;
+      height: auto;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.10);
+      box-shadow: 0 18px 60px rgba(0,0,0,.25);
+      display:block;
+    }
+    .preview.is-live{
+      padding: 0;
+      overflow: hidden;
+      gap: 0;
+    }
+    .preview.is-live iframe{
+      width: 100%;
+      height: 100%;
+      border: 0;
+      border-radius: 0;
+      display: block;
+      background: transparent;
+    }
+
+    /* Responsive */
+    @media (max-width: 920px){
+      .hero-grid{ grid-template-columns: 1fr; }
+      .portrait{ height: 360px; }
+      .grid .card{ grid-column: span 6; }
+      .portfolio-grid .work{ grid-column: span 6; }
+      .contact{ grid-template-columns: 1fr; }
+      .navlinks{ display:none; }
+    }
+    @media (max-width: 540px){
+      .portfolio-grid .work{ grid-column: span 12; }
+      .stat{ min-width: 0; flex: 1 1 auto; }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header>
+    <div class="container">
+      <nav class="nav" aria-label="Primary">
+        <a class="brand" href="#top">
+          <img class="mark"src="profile.jpg" alt="Kerrvin (Vincenzo) Langitan">
+          <div>
+            <strong class="gold">Kerrvin (Vincenzo) Langitan</strong>
+            <span>General Admin VA • Web & Funnel Design</span>
+          </div>
+        </a>
+
+        <div class="navlinks" aria-label="Page sections">
+          <a href="#services">Services</a>
+          <a href="#portfolio">Portfolio</a>
+          <a href="#process">Process</a>
+          <a href="#faq">FAQ</a>
+          <a href="#contact">Contact</a>
+        </div>
+
+        <div class="nav-cta">
+          <button class="btn btn-ghost" type="button" id="openCalendlyBtn">Book a call</button>
+          <a class="btn btn-primary" href="#portfolio">See samples</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="pill"><span class="dot" aria-hidden="true"></span> Calm admin support + premium digital execution</div>
+          <h1 class="display">
+            A <span class="gold">General Admin VA</span> who also builds websites & funnels that convert.
+          </h1>
+          <p>
+            I handle the daily operations that keep your business clean — and I can also design your website and funnel flow
+            so your brand looks premium and your leads move smoothly.
+          </p>
+
+          <div class="hero-actions">
+            <button class="btn btn-primary" type="button" id="openCalendlyBtn2">Request a private consultation</button>
+            <a class="btn btn-ghost" href="#services">Explore services</a>
+          </div>
+
+          <div class="stats" aria-label="Highlights">
+            <div class="stat">
+              <strong>Admin excellence</strong>
+              <span>Inbox • calendar • docs • follow-ups</span>
+            </div>
+            <div class="stat">
+              <strong>Web + funnel builds</strong>
+              <span>Landing pages • funnel flow • polish</span>
+            </div>
+            <div class="stat">
+              <strong>Clear reporting</strong>
+              <span>Updates you can trust</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Profile card -->
+        <div class="hero-card reveal" aria-label="Profile card">
+          <div class="portrait">
+            <img class="portrait-img" src="profile.jpg" alt="Kerrvin (Vincenzo) Langitan">
+            <div class="portrait-label">
+              <strong>Kerrvin (Vincenzo) Langitan</strong>
+              <span>General Admin VA • Website & Funnel Design</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" aria-label="Services">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="kicker">Services</div>
+            <h2 class="display">Two lanes: operations + digital growth assets.</h2>
+            <p class="lead">Pick what you need now — admin support, a premium web presence, or both.</p>
+          </div>
+        </div>
+
+        <div class="grid" role="list">
+          <article class="card reveal" role="listitem">
+            <h3>General Admin VA</h3>
+            <p>Calendar & inbox management, data entry, documentation, client follow-ups, file organization, research, and day-to-day support.</p>
+          </article>
+
+          <article class="card reveal" role="listitem">
+            <h3>Operations & Systems</h3>
+            <p>Workflows, SOPs, CRM upkeep, templates, recurring reports, and a cleaner way to run your business.</p>
+          </article>
+
+          <article class="card reveal" role="listitem">
+            <h3>Website Design</h3>
+            <p>Premium landing pages and websites that look expensive, load fast, and communicate clearly — built for trust and conversion.</p>
+          </article>
+
+          <article class="card reveal" role="listitem">
+            <h3>Funnel Design</h3>
+            <p>Funnel mapping + page structure: opt-in, thank you, booking, and follow-up flow. Designed to guide leads smoothly.</p>
+          </article>
+
+          <article class="card reveal" role="listitem">
+            <h3>Copy & Page Structure</h3>
+            <p>Headlines, sections, FAQs, and CTA placement so your page reads clean and sells without sounding pushy.</p>
+          </article>
+
+          <article class="card reveal" role="listitem">
+            <h3>Ongoing Improvements</h3>
+            <p>Monthly iteration: updates, new sections, refinements, and quick changes as your offer evolves.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section id="portfolio" aria-label="Portfolio">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="kicker">Portfolio</div>
+            <h2 class="display">Sample designs & funnel builds.</h2>
+          </div>
+        </div>
+
+        <div class="portfolio-head reveal">
+          <p class="lead" style="margin:0; max-width: 70ch;">
+         
+          </p>
+          <div class="portfolio-actions">
+            <button class="btn btn-ghost" type="button" data-open-calendly>Book a call</button>
+            <a class="btn btn-primary" href="#contact">Hire me</a>
+          </div>
+        </div>
+
+        <div class="portfolio-grid" role="list">
+
+          <!-- ✅ WORKING: shows bloompetals.png in modal, then loads flower-shop.html inside same modal -->
+          <article class="work reveal" role="listitem"
+            data-title="Premium Landing Page"
+            data-type="image"
+            data-src="bloompetals.png"
+            data-live="flower-shop.html">
+            <div class="thumb" style="
+              background-image: url('bloompetals.png');
+              background-size: cover;
+              background-position: center;
+              background-repeat: no-repeat;
+            "></div>
+            <div class="chip">Website</div>
+            <div class="meta">
+              <strong>Premium Landing Page</strong>
+              <span>High-end layout • clean CTA • trust-first design</span>
+            </div>
+          </article>
+
+          <article class="work reveal" role="listitem"
+            data-title="Sales Funnel Flow"
+            data-type="image"
+            data-src="sale.png"
+            data-live="ironpeak.html">
+            <div class="thumb" style="
+              background-image: url('sale.png');
+              background-size: cover;
+              background-position: center;
+              background-repeat: no-repeat;
+            "></div>
+            <div class="chip">Funnel</div>
+            <div class="meta">
+              <strong>Sales Funnel Flow</strong>
+              <span>Opt-in → booking → follow-up structure</span>
+            </div>
+          </article>
+
+          <article class="work reveal" role="listitem"
+            data-title="Website Redesign Concept"
+            data-type="image"
+            data-src="redee.png"
+            data-live="redesign.html">
+            <div class="thumb" style="
+              background-image: url('redee.png');
+              background-size: cover;
+              background-position: center;
+              background-repeat: no-repeat;
+            "></div>
+            <div class="chip">Redesign</div>
+            <div class="meta">
+              <strong>Website Redesign Concept</strong>
+              <span>Premium direction • clean sections • modern layout</span>
+            </div>
+          </article>
+
+          <article class="work reveal" role="listitem"
+  data-title="D’Mrchnt Funnel — Live"
+  data-type="image"
+  data-src="funnelio.png"
+  data-live="https://dmrchnt001.systeme.io/4abdea5d">
+  
+  <div class="thumb" style="
+    background-image: url('funnelio.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  "></div>
+
+  <div class="chip">Live</div>
+  <div class="meta">
+    <strong>D’Mrchnt Funnel — Live Preview</strong>
+    <span>Luxury coffee vibe funnel • Systeme io</span>
+  </div>
+</article>
+
+
+          <article class="work reveal" role="listitem"
+  data-title="D'Mrchnt Authentic Luxury Bags"
+  data-type="image"
+  data-src="baggy.png"
+  data-live="https://dmrchnt001.systeme.io/2fdcd0b0">
+
+  <div class="thumb" style="
+    background-image: url('baggy.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  "></div>
+
+  <div class="chip">Opt-in</div>
+  <div class="meta">
+    <strong>D'Mrchnt Authentic Luxury Bag — Funnel</strong>
+    <span>Luxury boutique vibe funnel • Systeme.io</span>
+  </div>
+</article>
+
+<article class="work reveal" role="listitem"
+            data-title="Booking Page Concept — Aurum International Airport (AIA)"
+            data-type="image"
+            data-src="AIA.png"
+            data-live="booking.html">
+            <div class="thumb" style="
+              background-image: url('AIA.png');
+              background-size: cover;
+              background-position: center;
+              background-repeat: no-repeat;
+            "></div>
+            <div class="chip">Booking</div>
+            <div class="meta">
+              <strong>Booking Page Concept — Aurum International Airport (AIA)</strong>
+              <span>High-end layout • frictionless scheduling</span>
+            </div>
+          </article>
+
+
+        </div>
+
+        <p class="note reveal" style="margin-top:12px;">
+          
+        </p>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section id="process" aria-label="Process">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="kicker">Process</div>
+            <h2 class="display">A simple system for admin + design work.</h2>
+            <p class="lead">Less back-and-forth. More outcomes. Clean updates.</p>
+          </div>
+        </div>
+
+        <div class="timeline reveal" role="list">
+          <div class="step" role="listitem">
+            <div class="badge">1</div>
+            <div>
+              <strong>Align</strong>
+              <span>We define priorities (admin tasks + project goals) and the communication cadence.</span>
+            </div>
+          </div>
+          <div class="step" role="listitem">
+            <div class="badge">2</div>
+            <div>
+              <strong>Systemize</strong>
+              <span>Tools, SOPs, templates, task boards — so work stays organized and measurable.</span>
+            </div>
+          </div>
+          <div class="step" role="listitem">
+            <div class="badge">3</div>
+            <div>
+              <strong>Execute</strong>
+              <span>I run tasks proactively and deliver designs with clear iterations and deadlines.</span>
+            </div>
+          </div>
+          <div class="step" role="listitem">
+            <div class="badge">4</div>
+            <div>
+              <strong>Refine</strong>
+              <span>Weekly improvements to reduce friction and increase speed + quality.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" aria-label="FAQ">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="kicker">FAQ</div>
+            <h2 class="display">Clear answers.</h2>
+            <p class="lead">So you know what to expect before we start.</p>
+          </div>
+        </div>
+
+        <div class="faq reveal">
+          <details>
+            <summary>Can I hire you for admin work only? <span class="chev" aria-hidden="true">⌄</span></summary>
+            <p>Yes. Many clients start with General Admin support. Design work can be added later when needed.</p>
+          </details>
+          <details>
+            <summary>Can you do both admin + web/funnel projects? <span class="chev" aria-hidden="true">⌄</span></summary>
+            <p>Yes — we’ll set priorities so urgent admin tasks don’t disrupt planned design milestones.</p>
+          </details>
+          <details>
+            <summary>What do you need from me to build a website or funnel? <span class="chev" aria-hidden="true">⌄</span></summary>
+            <p>Your offer, target audience, examples you like, and any brand assets (logo/colors). I can help create the rest.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" aria-label="Contact">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="kicker">Contact</div>
+            <h2 class="display">Let’s simplify your operations — and upgrade your brand.</h2>
+            <p class="lead">Email me or book a private consult. I’ll reply with next steps.</p>
+          </div>
+        </div>
+
+        <div class="contact">
+          <div class="panel reveal">
+            <h3 class="display" style="font-size:1.3rem;">Direct contact</h3>
+            <p style="margin-top:8px;">Tell me what you need (admin support / website / funnel) + your time zone.</p>
+            <a class="mail" href="mailto:dmrchnt001@gmail.com">dmrchnt001@gmail.com</a>
+            <div class="note">I can work with NDA-friendly workflows and confidential tasks.</div>
+          </div>
+
+          <div class="panel reveal">
+            <h3 class="display" style="font-size:1.3rem;">Send a quick note</h3>
+            <form class="form" action="mailto:dmrchnt001@gmail.com" method="post" enctype="text/plain">
+              <div class="field">
+                <label for="name">Name</label>
+                <input id="name" name="name" autocomplete="name" placeholder="Your name" />
+              </div>
+              <div class="field">
+                <label for="message">What do you need help with?</label>
+                <textarea id="message" name="message" placeholder="Admin support, website build, funnel flow, or all of the above."></textarea>
+              </div>
+              <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top: 4px;">
+                <button class="btn btn-primary" type="submit">Email me</button>
+                <button class="btn btn-ghost" type="button" data-open-calendly>Book a call</button>
+              </div>
+            </form>
+            <div class="note">Calendly opens in a secure modal. Press ESC to close.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer aria-label="Footer">
+      <div class="container foot">
+        <div>© <span id="year"></span> Kerrvin (Vincenzo) Langitan — All Rights Reserved</div>
+        <div style="display:flex; gap:14px; flex-wrap:wrap;">
+          <a href="#services" style="text-decoration:none; color: rgba(140,148,163,.95);">Services</a>
+          <a href="#portfolio" style="text-decoration:none; color: rgba(140,148,163,.95);">Portfolio</a>
+          <a href="#contact" style="text-decoration:none; color: rgba(140,148,163,.95);">Contact</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Calendly Modal -->
+  <div class="modal" id="calModal" role="dialog" aria-modal="true" aria-labelledby="calTitle" aria-describedby="calDesc">
+    <div class="dialog" role="document">
+      <header>
+        <div>
+          <strong id="calTitle" class="gold">Private Consultation</strong>
+          <div id="calDesc" style="color: rgba(179,186,199,.92); font-size:.9rem; margin-top:2px;">
+            Choose a time that works. Press ESC to close.
+          </div>
+        </div>
+        <button class="iconbtn" type="button" data-close aria-label="Close modal">✕</button>
+      </header>
+      <iframe id="calFrame" title="Booking calendar" src="https://calendly.com/vincenzo001/30min"></iframe>
+    </div>
+  </div>
+
+  <!-- Portfolio Preview Modal -->
+  <div class="modal" id="workModal" role="dialog" aria-modal="true" aria-labelledby="workTitle" aria-describedby="workDesc">
+    <div class="dialog" role="document">
+      <header>
+        <div>
+          <strong id="workTitle" class="gold">Preview</strong>
+          <div id="workDesc" style="color: rgba(179,186,199,.92); font-size:.9rem; margin-top:2px;">
+            Preview your sample. Press ESC to close.
+          </div>
+        </div>
+        <button class="iconbtn" type="button" data-close aria-label="Close modal">✕</button>
+      </header>
+      <div class="preview" id="workBody"></div>
+    </div>
+  </div>
+
+  <script>
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Reveal on scroll
+    const revealEls = document.querySelectorAll('.reveal');
+    const obs = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) e.target.classList.add('show');
+    }, { threshold: 0.14 });
+    revealEls.forEach(el => obs.observe(el));
+
+    // ---------- Modal utilities (focus trap) ----------
+    function getFocusable(container){
+      return [...container.querySelectorAll(
+        'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])'
+      )].filter(el => !el.hasAttribute('disabled') && !el.getAttribute('aria-hidden'));
+    }
+
+    function trapFocus(modal){
+      function onKeyDown(e){
+        if (!modal.hasAttribute('open')) return;
+        if (e.key === 'Escape') { e.preventDefault(); closeModal(modal); return; }
+        if (e.key !== 'Tab') return;
+
+        const focusables = getFocusable(modal);
+        if (!focusables.length) return;
+
+        const first = focusables[0];
+        const last  = focusables[focusables.length - 1];
+
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+      modal._trapHandler = onKeyDown;
+      document.addEventListener('keydown', onKeyDown);
+    }
+
+    function releaseFocus(modal){
+      if (modal._trapHandler) document.removeEventListener('keydown', modal._trapHandler);
+      modal._trapHandler = null;
+    }
+
+    function openModal(modal){
+      modal._lastFocused = document.activeElement;
+      modal.setAttribute('open','');
+      document.body.style.overflow = 'hidden';
+      trapFocus(modal);
+
+      const focusables = getFocusable(modal);
+      (focusables[0] || modal).focus?.();
+    }
+
+    function closeModal(modal){
+      modal.removeAttribute('open');
+      document.body.style.overflow = '';
+      releaseFocus(modal);
+      modal._lastFocused?.focus?.();
+    }
+
+    function clickOutsideToClose(modal){
+      modal.addEventListener('mousedown', (e) => { if (e.target === modal) closeModal(modal); });
+    }
+
+    // Calendly modal wiring
+    const calModal = document.getElementById('calModal');
+    clickOutsideToClose(calModal);
+
+    document.getElementById('openCalendlyBtn').addEventListener('click', () => openModal(calModal));
+    document.getElementById('openCalendlyBtn2').addEventListener('click', () => openModal(calModal));
+    document.querySelectorAll('[data-open-calendly]').forEach(btn => btn.addEventListener('click', () => openModal(calModal)));
+    calModal.querySelectorAll('[data-close]').forEach(btn => btn.addEventListener('click', () => closeModal(calModal)));
+
+    // Portfolio preview modal wiring
+    const workModal = document.getElementById('workModal');
+    const workTitle = document.getElementById('workTitle');
+    const workBody  = document.getElementById('workBody');
+    clickOutsideToClose(workModal);
+    workModal.querySelectorAll('[data-close]').forEach(btn => btn.addEventListener('click', () => closeModal(workModal)));
+
+    document.querySelectorAll('.work').forEach(card => {
+      card.addEventListener('click', () => {
+        const title = card.dataset.title || 'Preview';
+        const type  = card.dataset.type || 'image';
+        const src   = card.dataset.src || '';
+        const live  = card.dataset.live || '';
+
+        workTitle.textContent = title;
+        workBody.innerHTML = '';
+        workBody.classList.remove('is-live');
+
+        // ✅ If a card has data-live, show image first then allow live view inside modal
+        if (type === 'image' && live) {
+          const img = document.createElement('img');
+          img.alt = title + " preview";
+          img.src = src;
+          workBody.appendChild(img);
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'btn btn-primary';
+          btn.textContent = 'View live preview';
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+
+            workBody.innerHTML = '';
+            workBody.classList.add('is-live');
+
+            const frame = document.createElement('iframe');
+            frame.src = live;
+            frame.src = live;
+            frame.title = title + " live preview";
+            frame.loading = "lazy";
+            workBody.appendChild(frame);
+          });
+
+          workBody.appendChild(btn);
+          openModal(workModal);
+          return;
+        }
+
+        // Default behavior for other cards
+        if (type === 'link') {
+          window.open(src, '_blank', 'noopener,noreferrer');
+          return;
+        }
+
+        const img = document.createElement('img');
+        img.alt = title + " preview";
+        img.src = src;
+        workBody.appendChild(img);
+        openModal(workModal);
+      });
+    });
+  </script>
+
+  <!-- IMPORTANT NOTE:
+       Put these files in the SAME folder as this HTML:
+       - bloompetals.png
+       - flower-shop.html
+       Otherwise update paths in data-src/data-live accordingly.
+  -->
+</body>
+</html>

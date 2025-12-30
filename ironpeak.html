@@ -1,0 +1,1411 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>IronPeak Fitness — 14-Day Body Reset</title>
+  <meta name="description" content="Premium gym lead funnel: 14-Day Body Reset + InBody Scan + 1:1 Coaching. Limited weekly spots." />
+
+  <style>
+    :root{
+      --bg:#070A10;
+      --text:rgba(255,255,255,.92);
+      --muted:rgba(255,255,255,.72);
+      --faint:rgba(255,255,255,.56);
+
+      --accent:#7DE6FF;
+      --accent2:#B6FF8F;
+      --warn:#FFCF6E;
+      --ok:#77FFB4;
+      --danger:#FF6B7A;
+
+      --radius:18px;
+      --shadow: 0 18px 60px rgba(0,0,0,.55);
+      --shadow2: 0 12px 30px rgba(0,0,0,.35);
+      --max:1080px;
+
+      --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+      /* glow behavior */
+      --hoverLift: -2px;
+      --glowA: rgba(125,230,255,.28);
+      --glowB: rgba(182,255,143,.18);
+      --glowSoft: 0 0 0 6px rgba(125,230,255,.10), 0 18px 55px rgba(0,0,0,.55);
+      --glowHard: 0 0 0 6px rgba(125,230,255,.14), 0 0 36px rgba(125,230,255,.18), 0 0 22px rgba(182,255,143,.14);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:var(--font);
+      color:var(--text);
+      background:
+        radial-gradient(1200px 600px at 70% -10%, rgba(125,230,255,.20), transparent 55%),
+        radial-gradient(900px 540px at 20% 0%, rgba(182,255,143,.12), transparent 60%),
+        radial-gradient(900px 540px at 60% 110%, rgba(125,230,255,.10), transparent 60%),
+        linear-gradient(180deg, #060810 0%, #04060B 60%, #03040A 100%);
+      overflow-x:hidden;
+    }
+
+    a{color:inherit; text-decoration:none}
+    button, input, select, textarea{font:inherit}
+    img{max-width:100%; display:block}
+    ::selection{background:rgba(125,230,255,.22)}
+
+    /* Subtle grain */
+    .grain{
+      pointer-events:none;
+      position:fixed; inset:0;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E");
+      mix-blend-mode:overlay;
+      opacity:.30;
+    }
+
+    /* Layout */
+    .container{max-width:var(--max); margin:0 auto; padding:0 20px}
+    .section{padding:78px 0}
+    @media (max-width: 980px){ .section{padding:58px 0} }
+
+    /* slightly less crowded default spacing */
+    .grid{display:grid; gap:24px}
+    .two{grid-template-columns: 1.12fr .88fr}
+    @media (max-width: 980px){ .two{grid-template-columns:1fr} }
+
+    /* smooth scroll */
+    html{scroll-behavior:smooth}
+
+    /* ========= Premium hover glow system ========= */
+    .glow-hover{
+      position:relative;
+      transition: transform .18s ease, filter .18s ease, border-color .18s ease, box-shadow .18s ease;
+      will-change: transform, box-shadow;
+    }
+    .glow-hover:hover{
+      transform: translateY(var(--hoverLift));
+      border-color: rgba(125,230,255,.26) !important;
+      box-shadow: var(--glowSoft);
+      filter: brightness(1.03);
+    }
+    .glow-hover::after{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      border-radius: inherit;
+      pointer-events:none;
+      opacity:0;
+      transition: opacity .18s ease;
+      box-shadow: var(--glowHard);
+    }
+    .glow-hover:hover::after{opacity:1}
+
+    /* NAV */
+    .nav{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(10px);
+      background: linear-gradient(180deg, rgba(7,10,16,.82), rgba(7,10,16,.36));
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .nav-inner{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0;
+      gap:12px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:12px;
+      letter-spacing:.4px;
+      min-width: 240px;
+    }
+    .brand strong{font-weight:900}
+    .brand span{color:var(--muted); font-weight:600}
+
+    .logo-img{
+      width:38px !important;
+      height:38px !important;
+      max-width:38px;
+      max-height:38px;
+      border-radius:12px;
+      object-fit:contain;
+      display:block;
+      border:1px solid rgba(255,255,255,.12);
+      box-shadow: var(--shadow2);
+      background: rgba(255,255,255,.06);
+      flex:0 0 38px;
+      padding:2px;
+    }
+
+    .nav-cta{
+      display:flex; align-items:center; gap:10px;
+      color:var(--muted);
+      font-size:14px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+    .pill{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:10px 12px;
+      border-radius:999px;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      white-space:nowrap;
+    }
+    .pill.glow-hover{box-shadow:none}
+    .dot{
+      width:8px; height:8px; border-radius:50%;
+      background: var(--ok);
+      box-shadow: 0 0 0 6px rgba(119,255,180,.12);
+    }
+
+    /* HERO */
+    .hero{
+      padding:62px 0 32px;
+      position:relative;
+    }
+    .hero-bg{
+      position:absolute;
+      inset:-120px 0 auto 0;
+      height:540px;
+      background:
+        radial-gradient(900px 380px at 75% 20%, rgba(125,230,255,.28), transparent 60%),
+        radial-gradient(760px 360px at 35% 10%, rgba(182,255,143,.16), transparent 60%),
+        linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,0));
+      z-index:-1;
+      /* soft separation without hard line */
+      box-shadow: inset 0 -70px 95px rgba(0,0,0,.28);
+      border-bottom: 0;
+    }
+
+    .kicker{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:9px 12px;
+      border-radius:999px;
+      background: rgba(125,230,255,.10);
+      border: 1px solid rgba(125,230,255,.18);
+      color: rgba(125,230,255,.95);
+      font-weight:760;
+      letter-spacing:.25px;
+      font-size:13px;
+    }
+    .kicker b{color:var(--text)}
+
+    h1{
+      margin:16px 0 12px;
+      font-size: clamp(34px, 4.2vw, 58px);
+      line-height:1.02;
+      letter-spacing:-.9px;
+    }
+    .glow{
+      color: rgba(125,230,255,.95);
+      text-shadow: 0 0 22px rgba(125,230,255,.20);
+      font-weight:900;
+    }
+    .sub{
+      margin:0 0 20px;
+      color: var(--muted);
+      font-size: clamp(15px, 1.35vw, 18px);
+      line-height:1.6;
+      max-width: 62ch;
+    }
+
+    .bullets{display:flex; flex-wrap:wrap; gap:10px; margin: 18px 0 16px}
+    .badge{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:10px 12px;
+      border-radius:999px;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      color: var(--faint);
+      font-weight:720;
+      font-size:14px;
+    }
+
+    .trust{
+      margin-top:10px;
+      display:flex; gap:10px; align-items:center; flex-wrap:wrap;
+      color:var(--faint);
+      font-size:14px;
+    }
+    .stars{letter-spacing:1px; color: var(--warn)}
+    .sep{opacity:.35}
+    .chip{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:8px 10px;
+      border-radius:999px;
+      background: rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.08);
+    }
+
+    /* Cards */
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
+      border:1px solid rgba(255,255,255,.12);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    .card:before{
+      content:"";
+      position:absolute; inset:-2px;
+      background:
+        radial-gradient(600px 240px at 20% 0%, rgba(125,230,255,.18), transparent 60%),
+        radial-gradient(560px 240px at 80% 20%, rgba(182,255,143,.10), transparent 60%);
+      z-index:0;
+      pointer-events:none;
+    }
+    .card > *{position:relative; z-index:1}
+    .card-head{padding:20px 20px 0}
+    .card-body{padding:20px}
+    .card-foot{padding:0 20px 20px}
+
+    /* Form */
+    .form-top{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px}
+    .step{font-weight:850; letter-spacing:.25px}
+    .progress{
+      height:10px; flex:1;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:999px;
+      overflow:hidden;
+    }
+    .bar{
+      height:100%;
+      width:33%;
+      background: linear-gradient(90deg, rgba(125,230,255,.92), rgba(182,255,143,.86));
+      border-radius:999px;
+      transition: width .3s ease;
+    }
+
+    .field{display:flex; flex-direction:column; gap:8px; margin: 12px 0}
+    label{color:var(--faint); font-size:13px; font-weight:760; letter-spacing:.2px}
+
+    input, select, textarea{
+      width:100%;
+      padding:12px 13px;
+      border-radius: 14px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.20);
+      color: var(--text);
+      outline:none;
+      transition: border .2s ease, box-shadow .2s ease, background .2s ease, transform .18s ease;
+    }
+    input:focus, select:focus, textarea:focus{
+      border-color: rgba(125,230,255,.55);
+      box-shadow: 0 0 0 6px rgba(125,230,255,.10);
+      background: rgba(0,0,0,.26);
+    }
+
+    .row{display:grid; grid-template-columns: 1fr 1fr; gap:12px}
+    @media (max-width:560px){ .row{grid-template-columns:1fr} }
+
+    .btn{
+      width:100%;
+      padding: 13px 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.14);
+      background:
+        radial-gradient(700px 220px at 30% 0%, rgba(125,230,255,.36), transparent 60%),
+        radial-gradient(700px 220px at 70% 100%, rgba(182,255,143,.26), transparent 60%),
+        rgba(255,255,255,.06);
+      color: var(--text);
+      font-weight:900;
+      letter-spacing:.2px;
+      cursor:pointer;
+      box-shadow: 0 12px 28px rgba(0,0,0,.4);
+      transition: transform .18s ease, filter .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+    .btn:hover{
+      transform: translateY(-1px);
+      filter: brightness(1.07);
+      border-color: rgba(125,230,255,.22);
+      box-shadow: 0 0 0 6px rgba(125,230,255,.08), 0 18px 50px rgba(0,0,0,.5);
+    }
+    .btn:active{transform: translateY(0px); filter: brightness(.98)}
+    .btn.secondary{
+      background: rgba(255,255,255,.05);
+      box-shadow:none;
+      font-weight:850;
+    }
+    .btn-row{display:flex; gap:10px}
+    .tiny{
+      margin-top:12px;
+      font-size:12.5px;
+      color: rgba(255,255,255,.58);
+      line-height:1.5;
+    }
+    .tiny a{color: rgba(125,230,255,.95); text-decoration:underline; text-underline-offset:3px}
+
+    .error{
+      border-color: rgba(255,107,122,.65) !important;
+      box-shadow: 0 0 0 6px rgba(255,107,122,.10) !important;
+    }
+    .help{font-size:12px; color: rgba(255,107,122,.95); margin-top:6px; display:none}
+    .help.show{display:block}
+
+    /* Shared section styles */
+    h2{
+      margin:0 0 10px;
+      font-size: clamp(26px, 2.6vw, 38px);
+      letter-spacing:-.5px;
+      line-height:1.12;
+    }
+    .lead{color:var(--muted); max-width: 72ch; line-height:1.7; margin:0}
+
+    /* make cards feel less crowded */
+    .stack{margin-top:18px}
+    .stack > * + *{margin-top:14px}
+
+    .feature{
+      padding:20px;
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.10);
+      box-shadow: var(--shadow2);
+    }
+    .feature h3{margin:0 0 8px; font-size:16px; letter-spacing:.1px}
+    .feature p{margin:0; color:var(--muted); line-height:1.65; font-size:14.5px}
+    .mini{margin-top:12px; display:flex; gap:10px; flex-wrap:wrap; color:var(--faint); font-size:12.5px}
+    .mini span{
+      padding:7px 9px; border-radius:999px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.18);
+    }
+
+    /* Strip */
+    .strip{
+      padding: 18px 0;
+      border-top:1px solid rgba(255,255,255,.08);
+      border-bottom:1px solid rgba(255,255,255,.08);
+      background: rgba(255,255,255,.03);
+    }
+    .strip-inner{
+      display:flex;
+      gap:14px;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      color: var(--faint);
+      align-items:center;
+      font-size:14px;
+    }
+    .strip strong{color:var(--text)}
+    #countdown{font-variant-numeric: tabular-nums; letter-spacing:.8px}
+
+    /* Testimonials */
+    .quote{
+      padding:20px;
+      border-radius: var(--radius);
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.05);
+    }
+    .quote p{margin:0 0 12px; color:var(--text); line-height:1.65}
+    .who{
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      color:var(--faint);
+      font-size:13.5px;
+    }
+    .avatar{
+      width:34px; height:34px; border-radius:12px;
+      background: rgba(255,255,255,.10);
+      border:1px solid rgba(255,255,255,.12);
+      display:inline-flex; align-items:center; justify-content:center;
+      font-family: var(--mono);
+      color: rgba(125,230,255,.95);
+      font-weight:900;
+    }
+
+    /* Facilities */
+    .fac-grid{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap:16px;
+    }
+    .fac-card{
+      grid-column: span 4;
+      border-radius: var(--radius);
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      box-shadow: var(--shadow2);
+      overflow:hidden;
+      padding:0;
+      cursor:pointer;
+      position:relative;
+    }
+    .fac-card img{
+      width:100%;
+      height: 230px;
+      object-fit: cover;
+    }
+    .fac-overlay{
+      position:absolute;
+      inset:auto 0 0 0;
+      padding: 14px 14px 12px;
+      background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.65));
+    }
+    .fac-title{font-weight:900; letter-spacing:.15px}
+    .fac-sub{margin-top:4px; color: rgba(255,255,255,.72); font-size:13px}
+    .fac-card.is-wide{grid-column: span 8}
+    .fac-card.is-wide img{height: 300px}
+    @media (max-width: 980px){
+      .fac-card{grid-column: span 6}
+      .fac-card.is-wide{grid-column: span 12}
+    }
+    @media (max-width: 560px){
+      .fac-card{grid-column: span 12}
+      .fac-card img{height: 220px}
+      .fac-card.is-wide img{height: 240px}
+    }
+
+    /* Lightbox */
+    .lightbox{
+      position:fixed;
+      inset:0;
+      background: rgba(0,0,0,.78);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      z-index:100;
+      padding: 18px;
+      backdrop-filter: blur(10px);
+    }
+    .lightbox.show{display:flex}
+    .lightbox img{
+      max-width: min(1100px, 95vw);
+      max-height: 85vh;
+      border-radius: 18px;
+      border:1px solid rgba(255,255,255,.18);
+      box-shadow: var(--shadow);
+      background: rgba(255,255,255,.03);
+    }
+    .lightbox-close{
+      position:fixed;
+      top: 16px;
+      right: 18px;
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      border:1px solid rgba(255,255,255,.16);
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      font-size: 28px;
+      cursor:pointer;
+    }
+    .lightbox-close:hover{filter: brightness(1.08)}
+
+    /* Pricing */
+    .pricing{display:grid; grid-template-columns: 1fr 1fr 1fr; gap:18px}
+    @media (max-width:980px){ .pricing{grid-template-columns:1fr} }
+    .plan{
+      padding:22px;
+      border-radius: var(--radius);
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.05);
+      box-shadow: var(--shadow2);
+      position:relative;
+      overflow:hidden;
+    }
+    .plan.popular{
+      border-color: rgba(125,230,255,.32);
+      background: linear-gradient(180deg, rgba(125,230,255,.12), rgba(255,255,255,.05));
+    }
+    .ribbon{
+      position:absolute; top:14px; right:14px;
+      padding:7px 10px;
+      border-radius:999px;
+      background: rgba(125,230,255,.18);
+      border:1px solid rgba(125,230,255,.28);
+      font-size:12px; font-weight:900;
+      color: rgba(125,230,255,.95);
+    }
+    .plan h3{margin:0 0 6px}
+    .price{font-size:34px; font-weight:950; letter-spacing:-.6px; margin:10px 0 10px}
+    .price small{font-size:14px; color:var(--muted); font-weight:700}
+    .ul{margin:12px 0 0; padding:0; list-style:none; color:var(--muted)}
+    .ul li{padding:7px 0; display:flex; gap:10px; align-items:flex-start}
+    .check{
+      width:18px; height:18px; border-radius:7px;
+      background: rgba(119,255,180,.16);
+      border:1px solid rgba(119,255,180,.28);
+      margin-top:2px;
+      flex: 0 0 auto;
+      position:relative;
+    }
+    .check:after{
+      content:"";
+      position:absolute; left:5px; top:3px;
+      width:6px; height:10px;
+      border:2px solid rgba(119,255,180,.95);
+      border-top:none; border-left:none;
+      transform:rotate(45deg);
+    }
+
+    /* FAQ */
+    details{
+      border-radius: var(--radius);
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.05);
+      padding: 16px 16px;
+    }
+    details + details{margin-top:12px}
+    summary{cursor:pointer; list-style:none; font-weight:900; color: var(--text)}
+    summary::-webkit-details-marker{display:none}
+    details p{color:var(--muted); line-height:1.75; margin:12px 0 0}
+
+    /* Sticky mobile CTA */
+    .sticky{
+      position:fixed; left:0; right:0; bottom:0;
+      padding: 10px 12px;
+      background: linear-gradient(180deg, rgba(7,10,16,0), rgba(7,10,16,.78) 28%, rgba(7,10,16,.94));
+      border-top:1px solid rgba(255,255,255,.08);
+      backdrop-filter: blur(10px);
+      z-index:60;
+      display:none;
+    }
+    .sticky-inner{
+      max-width: var(--max);
+      margin:0 auto;
+      display:flex; gap:10px;
+      align-items:center;
+      padding: 0 8px;
+    }
+    .sticky .btn{border-radius:14px}
+    @media (max-width:980px){ .sticky{display:block} }
+
+    /* Toast */
+    .toast{
+      position: fixed;
+      right: 18px; bottom: 86px;
+      z-index: 80;
+      max-width: 340px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 16px;
+      box-shadow: var(--shadow2);
+      padding: 12px 12px;
+      display:none;
+      backdrop-filter: blur(10px);
+    }
+    .toast.show{display:block; animation: pop .22s ease}
+    @keyframes pop{from{transform:translateY(8px); opacity:0} to{transform:translateY(0); opacity:1}}
+    .toast b{display:block; margin-bottom:2px}
+    .toast p{margin:0; color:var(--muted); font-size:13.5px; line-height:1.45}
+
+    /* Footer */
+    footer{
+      padding: 34px 0 112px;
+      border-top:1px solid rgba(255,255,255,.08);
+      color: rgba(255,255,255,.55);
+      font-size:13px;
+    }
+    .foot{display:flex; justify-content:space-between; gap:18px; flex-wrap:wrap}
+    .legal a{text-decoration:underline; text-underline-offset:3px; color:rgba(125,230,255,.95)}
+
+    /* Respect motion settings */
+    @media (prefers-reduced-motion: reduce){
+      *{transition:none !important; animation:none !important}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="grain"></div>
+
+  <!-- NAV -->
+  <header class="nav">
+    <div class="container">
+      <div class="nav-inner">
+        <a class="brand" href="#top" aria-label="IronPeak Fitness">
+          <img class="logo-img glow-hover" src="iron.png" alt="IronPeak Fitness logo" width="38" height="38" />
+          <div>
+            <strong>IRONPEAK</strong> <span>Fitness</span><br/>
+            <span style="font-size:12px; color:rgba(255,255,255,.55)">All-ages fitness • Youth energy • Premium coaching</span>
+          </div>
+        </a>
+
+        <div class="nav-cta">
+          <a class="pill glow-hover" href="tel:+10000000000" title="Call us">
+            <span class="dot" aria-hidden="true"></span>
+            <span><b style="color:var(--text)">Call/Text:</b> (000) 000-0000</span>
+          </a>
+          <a class="pill glow-hover" href="#facilities">Facilities</a>
+          <a class="pill glow-hover" href="#faq">FAQ</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="container">
+        <div class="grid two">
+          <!-- Copy -->
+          <div>
+            <div class="kicker glow-hover">
+              ⚡ <b>Limited weekly spots</b> • InBody Scan • 1:1 Coach Start
+            </div>
+
+            <h1>Strong, confident, and consistent in <span class="glow">14 Days</span>.</h1>
+
+            <p class="sub">
+              Built for all ages — with an energetic vibe that keeps <b>12–35</b> motivated.
+              Real coaching, clean facility, and progress you can actually track.
+            </p>
+
+            <div class="bullets" aria-label="Highlights">
+              <span class="badge glow-hover">🏋️‍♂️ Coach-led sessions</span>
+              <span class="badge glow-hover">📈 Progress tracking</span>
+              <span class="badge glow-hover">🍽️ Simple nutrition</span>
+              <span class="badge glow-hover">✨ Premium environment</span>
+            </div>
+
+            <div class="trust">
+              <span class="chip glow-hover"><span class="stars">★★★★★</span> <strong>4.9</strong> <span class="sep">•</span> 800+ reviews</span>
+              <span class="chip glow-hover">✅ Friendly for beginners</span>
+              <span class="chip glow-hover">🔒 Secure form</span>
+              <span class="chip glow-hover">⏱️ 60-second signup</span>
+            </div>
+
+            <div style="margin-top:22px" class="feature glow-hover">
+              <h3>Coaching that fits your life (and your age)</h3>
+              <p>
+                Teens building confidence, young adults chasing aesthetics, busy adults needing structure —
+                we tailor the plan, then keep you accountable.
+              </p>
+              <div class="mini">
+                <span>Technique first</span><span>Strength + conditioning</span><span>Community energy</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Form Card -->
+          <aside class="card glow-hover" aria-label="Lead capture">
+            <div class="card-head">
+              <div class="form-top">
+                <div class="step" id="stepLabel">Step 1 of 3</div>
+                <div class="progress" aria-label="Progress">
+                  <div class="bar" id="bar"></div>
+                </div>
+              </div>
+              <p style="margin:0 0 8px; color:var(--muted); line-height:1.6">
+                Claim the <b>14-Day Body Reset</b> and confirm availability at your nearest location.
+              </p>
+            </div>
+
+            <div class="card-body">
+              <form id="leadForm" novalidate>
+                <!-- STEP 1 -->
+                <div class="stepPane" data-step="1">
+                  <div class="field">
+                    <label for="name">Full name</label>
+                    <input id="name" name="name" autocomplete="name" placeholder="e.g., Alex Rivera" required />
+                    <div class="help" id="help-name">Please enter your name.</div>
+                  </div>
+
+                  <div class="row">
+                    <div class="field">
+                      <label for="email">Email</label>
+                      <input id="email" name="email" type="email" autocomplete="email" placeholder="alex@email.com" required />
+                      <div class="help" id="help-email">Please enter a valid email.</div>
+                    </div>
+                    <div class="field">
+                      <label for="phone">Mobile</label>
+                      <input id="phone" name="phone" inputmode="tel" autocomplete="tel" placeholder="(000) 000-0000" required />
+                      <div class="help" id="help-phone">Please enter your phone number.</div>
+                    </div>
+                  </div>
+
+                  <button type="button" class="btn" id="next1">Check Availability</button>
+                  <p class="tiny">By continuing, you agree to our <a href="#privacy">Privacy Policy</a> and consent to receive texts/calls. Msg & data rates may apply.</p>
+                </div>
+
+                <!-- STEP 2 -->
+                <div class="stepPane" data-step="2" hidden>
+                  <div class="row">
+                    <div class="field">
+                      <label for="goal">Primary goal</label>
+                      <select id="goal" name="goal" required>
+                        <option value="" selected disabled>Select one</option>
+                        <option>Lose fat</option>
+                        <option>Build muscle</option>
+                        <option>Get stronger</option>
+                        <option>Improve conditioning</option>
+                        <option>Get back in shape</option>
+                      </select>
+                      <div class="help" id="help-goal">Please choose a goal.</div>
+                    </div>
+                    <div class="field">
+                      <label for="timeline">Timeline</label>
+                      <select id="timeline" name="timeline" required>
+                        <option value="" selected disabled>Select one</option>
+                        <option>Start this week</option>
+                        <option>1–2 weeks</option>
+                        <option>2–4 weeks</option>
+                        <option>Just researching</option>
+                      </select>
+                      <div class="help" id="help-timeline">Please choose a timeline.</div>
+                    </div>
+                  </div>
+
+                  <div class="row">
+                    <div class="field">
+                      <label for="experience">Training experience</label>
+                      <select id="experience" name="experience" required>
+                        <option value="" selected disabled>Select one</option>
+                        <option>Beginner</option>
+                        <option>Intermediate</option>
+                        <option>Advanced</option>
+                        <option>Returning after a break</option>
+                      </select>
+                      <div class="help" id="help-experience">Please choose your experience level.</div>
+                    </div>
+                    <div class="field">
+                      <label for="availability">Preferred schedule</label>
+                      <select id="availability" name="availability" required>
+                        <option value="" selected disabled>Select one</option>
+                        <option>Mornings</option>
+                        <option>Midday</option>
+                        <option>Evenings</option>
+                        <option>Weekends</option>
+                      </select>
+                      <div class="help" id="help-availability">Please choose a schedule.</div>
+                    </div>
+                  </div>
+
+                  <div class="btn-row">
+                    <button type="button" class="btn secondary" id="back2">Back</button>
+                    <button type="button" class="btn" id="next2">Continue</button>
+                  </div>
+                  <p class="tiny">This helps us match you with the right coach and avoid spammy follow-ups.</p>
+                </div>
+
+                <!-- STEP 3 -->
+                <div class="stepPane" data-step="3" hidden>
+                  <div class="field">
+                    <label for="location">Nearest location</label>
+                    <select id="location" name="location" required>
+                      <option value="" selected disabled>Select one</option>
+                      <option>Downtown</option>
+                      <option>Northside</option>
+                      <option>West End</option>
+                    </select>
+                    <div class="help" id="help-location">Please select a location.</div>
+                  </div>
+
+                  <div class="row">
+                    <div class="field">
+                      <label for="startDay">Preferred start day</label>
+                      <select id="startDay" name="startDay" required>
+                        <option value="" selected disabled>Select one</option>
+                        <option>Mon–Tue</option>
+                        <option>Wed–Thu</option>
+                        <option>Fri</option>
+                        <option>Weekend</option>
+                      </select>
+                      <div class="help" id="help-startDay">Please choose a start day.</div>
+                    </div>
+                    <div class="field">
+                      <label for="contactPref">Contact preference</label>
+                      <select id="contactPref" name="contactPref" required>
+                        <option value="" selected disabled>Select one</option>
+                        <option>Text me</option>
+                        <option>Call me</option>
+                        <option>Email me</option>
+                      </select>
+                      <div class="help" id="help-contactPref">Please choose a preference.</div>
+                    </div>
+                  </div>
+
+                  <div class="field">
+                    <label for="notes">Anything we should know? (optional)</label>
+                    <textarea id="notes" name="notes" rows="3" placeholder="Injuries, schedule constraints, goals..."></textarea>
+                  </div>
+
+                  <button type="submit" class="btn" id="submitBtn">Claim My Spot</button>
+
+                  <div class="btn-row" style="margin-top:10px">
+                    <button type="button" class="btn secondary" id="back3">Back</button>
+                    <a class="btn secondary" href="#benefits" style="text-align:center; padding:13px 14px;">See Program Details</a>
+                  </div>
+
+                  <p class="tiny">After you submit, we’ll confirm availability and send next steps within 5–15 minutes during business hours.</p>
+                </div>
+              </form>
+            </div>
+
+            <div class="card-foot">
+              <div class="strip" style="border:none; background:transparent; padding:0; margin-top:6px">
+                <div class="strip-inner">
+                  <span>🔒 Secure • <strong>No spam</strong></span>
+                  <span>🎯 Coach-matched plan</span>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Strip -->
+    <div class="strip">
+      <div class="container">
+        <div class="strip-inner">
+          <div><strong>InBody Scan</strong> baseline + progress</div>
+          <div><strong>Custom Plan</strong> built by your coach</div>
+          <div><strong>Accountability</strong> so you finish</div>
+          <div><strong>Sale ends in:</strong> <span class="glow" id="countdown">23:59:59</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mission & Vision -->
+    <section class="section" id="mission" style="padding-top:56px">
+      <div class="container">
+        <div style="margin-bottom:18px">
+          <h2>Mission & Vision</h2>
+          <p class="lead">A gym that feels premium, welcoming, and built for real-life consistency.</p>
+        </div>
+
+        <div class="grid two">
+          <div class="feature glow-hover">
+            <h3>Our Mission</h3>
+            <p>
+              To help people of all ages build strength, confidence, and healthy habits through coaching-led training,
+              a supportive community, and a premium facility experience — without intimidation.
+            </p>
+            <div class="mini">
+              <span>Coach-led</span><span>Beginner friendly</span><span>Results focused</span>
+            </div>
+          </div>
+
+          <div class="feature glow-hover">
+            <h3>Our Vision</h3>
+            <p>
+              To be the most trusted training space in our city — where teens learn confidence, young adults build their best bodies,
+              and families grow healthier together, backed by elite coaching and measurable progress.
+            </p>
+            <div class="mini">
+              <span>All ages</span><span>12–35 energy</span><span>Premium experience</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Benefits -->
+    <section class="section" id="benefits">
+      <div class="container">
+        <div style="margin-bottom:18px">
+          <h2>Everything you need to level up — without the cringe.</h2>
+          <p class="lead">
+            Premium coaching, high energy community, and a clean space that makes you want to show up.
+            Built for all ages — loved by 12–35.
+          </p>
+        </div>
+
+        <div class="grid" style="grid-template-columns: repeat(12, 1fr); gap:18px">
+          <div class="feature glow-hover" style="grid-column: span 4">
+            <h3>Coach-guided start</h3>
+            <p>Perfect if you're new or returning — we teach form, pace, and progression from day one.</p>
+            <div class="mini"><span>Beginner friendly</span><span>Safe progress</span><span>Confidence</span></div>
+          </div>
+
+          <div class="feature glow-hover" style="grid-column: span 4">
+            <h3>Strength + aesthetics</h3>
+            <p>Train for performance and looks: strength, posture, athletic movement, and body composition.</p>
+            <div class="mini"><span>Muscle tone</span><span>Athletic</span><span>Stronger weekly</span></div>
+          </div>
+
+          <div class="feature glow-hover" style="grid-column: span 4">
+            <h3>Trackable progress</h3>
+            <p>Metrics you can see: InBody, PRs, and consistency checkpoints so you keep improving.</p>
+            <div class="mini"><span>InBody</span><span>PR tracking</span><span>Check-ins</span></div>
+          </div>
+
+          <div class="feature glow-hover" style="grid-column: span 6">
+            <h3>Premium facility + smart programming</h3>
+            <p>Modern equipment, clean zones, and coach-led sessions that feel structured — not random.</p>
+            <div class="mini"><span>Clean</span><span>Spacious</span><span>Coach-led</span><span>Planned sessions</span></div>
+          </div>
+
+          <div class="feature glow-hover" style="grid-column: span 6">
+            <h3>Accountability that actually works</h3>
+            <p>Reminders, check-ins, and coach support so you stay consistent even on low-motivation days.</p>
+            <div class="mini"><span>Text nudges</span><span>Coach oversight</span><span>Momentum</span><span>Habits</span></div>
+          </div>
+        </div>
+
+        <div style="margin-top:18px" class="grid two">
+          <div class="quote glow-hover">
+            <p>“It’s premium but not intimidating. Coaches actually help, and the vibe is fun.”</p>
+            <div class="who">
+              <span style="display:flex; align-items:center; gap:10px">
+                <span class="avatar">AR</span>
+                <span><b>Alex R.</b> • Member</span>
+              </span>
+              <span class="stars">★★★★★</span>
+            </div>
+          </div>
+
+          <div class="quote glow-hover">
+            <p>“I brought my younger brother here — we both got stronger fast. Clean gym, great energy.”</p>
+            <div class="who">
+              <span style="display:flex; align-items:center; gap:10px">
+                <span class="avatar">JM</span>
+                <span><b>Jordan M.</b> • Member</span>
+              </span>
+              <span class="stars">★★★★★</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:20px">
+          <a class="btn" href="#top" style="display:inline-block; max-width:420px">Get My 14-Day Reset</a>
+          <p class="tiny">Only takes ~60 seconds. We’ll confirm availability and lock your spot.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Facilities -->
+    <section class="section" id="facilities" style="padding-top:0">
+      <div class="container">
+        <div style="margin-bottom:18px">
+          <h2>Facilities that feel premium — but welcoming.</h2>
+          <p class="lead">Show your clean space, modern equipment, and the vibe that keeps people coming back.</p>
+        </div>
+
+        <div class="fac-grid" aria-label="Gym facility gallery">
+          <button class="fac-card is-wide glow-hover" type="button"
+                  data-full="https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=2400&q=80">
+            <img alt="Main training floor"
+                 src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=1600&q=80"
+                 loading="lazy" referrerpolicy="no-referrer" />
+            <div class="fac-overlay">
+              <div class="fac-title">Main Training Floor</div>
+              <div class="fac-sub">Spacious • Modern • Coach-led energy</div>
+            </div>
+          </button>
+
+          <button class="fac-card glow-hover" type="button"
+                  data-full="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=2400&q=80">
+            <img alt="Strength area"
+                 src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=80"
+                 loading="lazy" referrerpolicy="no-referrer" />
+            <div class="fac-overlay">
+              <div class="fac-title">Strength Zone</div>
+              <div class="fac-sub">Racks • Dumbbells • Platforms</div>
+            </div>
+          </button>
+
+          <button class="fac-card glow-hover" type="button"
+                  data-full="https://images.unsplash.com/photo-1576678927484-cc907957088c?auto=format&fit=crop&w=2400&q=80">
+            <img alt="Cardio and conditioning"
+                 src="https://images.unsplash.com/photo-1576678927484-cc907957088c?auto=format&fit=crop&w=1200&q=80"
+                 loading="lazy" referrerpolicy="no-referrer" />
+            <div class="fac-overlay">
+              <div class="fac-title">Conditioning</div>
+              <div class="fac-sub">Rowers • Bikes • HIIT</div>
+            </div>
+          </button>
+
+          <button class="fac-card glow-hover" type="button"
+                  data-full="https://images.unsplash.com/photo-1590487988256-9ed24133863e?auto=format&fit=crop&w=2400&q=80">
+            <img alt="Functional training"
+                 src="https://images.unsplash.com/photo-1590487988256-9ed24133863e?auto=format&fit=crop&w=1200&q=80"
+                 loading="lazy" referrerpolicy="no-referrer" />
+            <div class="fac-overlay">
+              <div class="fac-title">Functional Area</div>
+              <div class="fac-sub">Turf • Sleds • Athletic drills</div>
+            </div>
+          </button>
+
+          <button class="fac-card glow-hover" type="button"
+                  data-full="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=2400&q=80">
+            <img alt="Recovery and mobility"
+                 src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=1200&q=80"
+                 loading="lazy" referrerpolicy="no-referrer" />
+            <div class="fac-overlay">
+              <div class="fac-title">Recovery</div>
+              <div class="fac-sub">Mobility • Stretch • Calm zone</div>
+            </div>
+          </button>
+        </div>
+
+        <div style="margin-top:18px" class="grid two">
+          <div class="feature glow-hover">
+            <h3>Designed for comfort (and confidence)</h3>
+            <p>Bright, clean, organized zones so beginners, teens, and adults all feel like they belong.</p>
+            <div class="mini"><span>Clean daily</span><span>Coach presence</span><span>Beginner friendly</span></div>
+          </div>
+          <div class="feature glow-hover">
+            <h3>Quick win for even higher conversions</h3>
+            <p>Add a 10–15 sec walkthrough video + coach intro. It builds trust faster than text.</p>
+            <div class="mini"><span>Walkthrough</span><span>Coach intro</span><span>Community vibe</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+      <button class="lightbox-close glow-hover" type="button" aria-label="Close gallery">&times;</button>
+      <img class="glow-hover" id="lightboxImg" alt="Facility photo enlarged" />
+    </div>
+
+    <!-- Pricing -->
+    <section class="section" id="packages" style="padding-top:0">
+      <div class="container">
+        <div style="margin-bottom:18px">
+          <h2>Choose your coaching level</h2>
+          <p class="lead">Replace these with your real offer pricing. Use as anchors to upsell.</p>
+        </div>
+
+        <div class="pricing" aria-label="Packages">
+          <div class="plan glow-hover">
+            <h3>Starter</h3>
+            <div class="price">
+              <span style="text-decoration:line-through; opacity:.55; font-size:18px; margin-right:6px;">$39</span>
+              $29 <small>/ intro</small>
+            </div>
+            <div style="color:var(--muted); line-height:1.6">Quick reset + baseline metrics.</div>
+            <ul class="ul">
+              <li><span class="check"></span><span>14-Day Program Access</span></li>
+              <li><span class="check"></span><span>InBody Scan (Baseline)</span></li>
+              <li><span class="check"></span><span>Form & Technique Coaching</span></li>
+            </ul>
+            <div style="margin-top:14px">
+              <a class="btn secondary" href="#top">Claim Starter</a>
+            </div>
+          </div>
+
+          <div class="plan popular glow-hover">
+            <div class="ribbon">Most Chosen</div>
+            <h3>Coached Reset</h3>
+            <div class="price">
+              <span style="text-decoration:line-through; opacity:.55; font-size:18px; margin-right:6px;">$99</span>
+              $89 <small>/ intro</small>
+            </div>
+            <div style="color:var(--muted); line-height:1.6">Coaching + accountability + progress tracking.</div>
+            <ul class="ul">
+              <li><span class="check"></span><span>Everything in Starter</span></li>
+              <li><span class="check"></span><span>1:1 Goal + Nutrition Plan</span></li>
+              <li><span class="check"></span><span>Weekly Coach Check-in</span></li>
+              <li><span class="check"></span><span>InBody Scan (Progress)</span></li>
+            </ul>
+            <div style="margin-top:14px">
+              <a class="btn" href="#top">Claim Coached Reset</a>
+            </div>
+          </div>
+
+          <div class="plan glow-hover">
+            <h3>Elite</h3>
+            <div class="price">
+              <span style="text-decoration:line-through; opacity:.55; font-size:18px; margin-right:6px;">$149</span>
+              $139 <small>/ intro</small>
+            </div>
+            <div style="color:var(--muted); line-height:1.6">High accountability + accelerated results.</div>
+            <ul class="ul">
+              <li><span class="check"></span><span>Everything in Coached Reset</span></li>
+              <li><span class="check"></span><span>2x Weekly 1:1 Sessions</span></li>
+              <li><span class="check"></span><span>Priority Coach Messaging</span></li>
+            </ul>
+            <div style="margin-top:14px">
+              <a class="btn secondary" href="#top">Claim Elite</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq" style="padding-top:0">
+      <div class="container">
+        <div style="margin-bottom:18px">
+          <h2>FAQ</h2>
+          <p class="lead">Everything prospects need to say “yes” confidently.</p>
+        </div>
+
+        <details class="glow-hover">
+          <summary>Is this beginner friendly?</summary>
+          <p>Yes. We tailor everything to your current fitness level. Teens, beginners, and returning members all start with a coach-guided plan.</p>
+        </details>
+        <details class="glow-hover">
+          <summary>What if I have an injury?</summary>
+          <p>We modify training and prioritize movement quality. Always consult a medical professional as needed.</p>
+        </details>
+        <details class="glow-hover">
+          <summary>How fast will I see results?</summary>
+          <p>Most people feel better in the first week. Visible progress typically shows in 2–4 weeks with consistency.</p>
+        </details>
+        <details class="glow-hover">
+          <summary>Do you offer refunds?</summary>
+          <p>Update this based on your policy. Many gyms offer rescheduling for onboarding instead of refunds.</p>
+        </details>
+
+        <div style="margin-top:18px">
+          <a class="btn" href="#top" style="display:inline-block; max-width:420px">Start My 14-Day Reset</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy -->
+    <section class="section" id="privacy" style="padding-top:0">
+      <div class="container">
+        <div class="card glow-hover">
+          <div class="card-body">
+            <h2 style="margin:0 0 10px">Privacy Policy (short)</h2>
+            <p class="lead" style="max-width: 90ch">
+              We collect your contact information to confirm availability and send onboarding details.
+              We never sell personal info. You can opt out of texts anytime by replying STOP.
+              (Replace with your full policy.)
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container">
+        <div class="foot">
+          <div>
+            <strong style="color:rgba(255,255,255,.86)">IRONPEAK Fitness</strong><br/>
+            <span>Premium coaching for strength, confidence, and performance.</span>
+          </div>
+          <div class="legal">
+            <a href="#privacy">Privacy</a> • <a href="#faq">FAQ</a> • <a href="#top">Get Offer</a>
+          </div>
+        </div>
+        <div style="margin-top:12px">© <span id="year"></span> IronPeak Fitness. All rights reserved.</div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Sticky mobile CTA -->
+  <div class="sticky" aria-label="Sticky CTA">
+    <div class="sticky-inner">
+      <a class="btn" href="#top">Claim 14-Day Reset</a>
+      <a class="btn secondary" href="tel:+10000000000" style="text-align:center;">Call</a>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast glow-hover" id="toast" role="status" aria-live="polite">
+    <b id="toastTitle">Saved</b>
+    <p id="toastText">We received your info. Next: confirm your coaching slot.</p>
+  </div>
+
+  <script>
+    const $ = (s, el=document) => el.querySelector(s);
+    const $$ = (s, el=document) => [...el.querySelectorAll(s)];
+
+    // Year
+    $("#year").textContent = new Date().getFullYear();
+
+    // Phone mask
+    const phone = $("#phone");
+    phone.addEventListener("input", () => {
+      const digits = phone.value.replace(/\D/g,"").slice(0,10);
+      const parts = [];
+      if(digits.length>0) parts.push("(" + digits.slice(0,3));
+      if(digits.length>=4) parts[0] = "(" + digits.slice(0,3) + ")";
+      if(digits.length>=4) parts.push(" " + digits.slice(3,6));
+      if(digits.length>=7) parts.push("-" + digits.slice(6,10));
+      phone.value = parts.join("").replace(")  ", ") ");
+    });
+
+    // Multi-step form
+    const form = $("#leadForm");
+    const panes = $$(".stepPane");
+    const stepLabel = $("#stepLabel");
+    const bar = $("#bar");
+
+    function showStep(n){
+      panes.forEach(p => p.hidden = (Number(p.dataset.step) !== n));
+      stepLabel.textContent = `Step ${n} of 3`;
+      bar.style.width = (n===1? "33%": n===2? "66%":"100%");
+      const first = $(`[data-step="${n}"] input, [data-step="${n}"] select, [data-step="${n}"] textarea`);
+      if(first) first.focus({preventScroll:false});
+    }
+
+    function markError(el, helpId, on){
+      if(!el) return;
+      el.classList.toggle("error", on);
+      const help = helpId ? $("#" + helpId) : null;
+      if(help) help.classList.toggle("show", on);
+    }
+
+    function validEmail(v){
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
+    }
+
+    function validateStep(n){
+      let ok = true;
+
+      if(n===1){
+        const name = $("#name");
+        const email = $("#email");
+        const phone = $("#phone");
+        markError(name, "help-name", name.value.trim().length < 2); if(name.value.trim().length < 2) ok=false;
+        markError(email, "help-email", !validEmail(email.value)); if(!validEmail(email.value)) ok=false;
+        markError(phone, "help-phone", phone.value.replace(/\D/g,"").length < 10); if(phone.value.replace(/\D/g,"").length < 10) ok=false;
+      }
+
+      if(n===2){
+        const goal = $("#goal"), timeline = $("#timeline"), experience = $("#experience"), availability = $("#availability");
+        markError(goal, "help-goal", !goal.value);
+        markError(timeline, "help-timeline", !timeline.value);
+        markError(experience, "help-experience", !experience.value);
+        markError(availability, "help-availability", !availability.value);
+        if(!goal.value || !timeline.value || !experience.value || !availability.value) ok=false;
+      }
+
+      if(n===3){
+        const location = $("#location"), startDay = $("#startDay"), contactPref = $("#contactPref");
+        markError(location, "help-location", !location.value);
+        markError(startDay, "help-startDay", !startDay.value);
+        markError(contactPref, "help-contactPref", !contactPref.value);
+        if(!location.value || !startDay.value || !contactPref.value) ok=false;
+      }
+
+      return ok;
+    }
+
+    // Toast helper
+    const toastEl = $("#toast");
+    const toastTitle = $("#toastTitle");
+    const toastText = $("#toastText");
+    let toastTimer = null;
+
+    function toast(title, text){
+      toastTitle.textContent = title;
+      toastText.textContent = text;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2800);
+    }
+
+    $("#next1").addEventListener("click", () => {
+      if(validateStep(1)){ toast("Nice — you’re in.", "Quick questions to match you with the right coach."); showStep(2); }
+      else toast("Almost there", "Please complete the highlighted fields.");
+    });
+    $("#back2").addEventListener("click", () => showStep(1));
+    $("#next2").addEventListener("click", () => {
+      if(validateStep(2)){ toast("Perfect.", "Last step: pick location + start day."); showStep(3); }
+      else toast("Quick check", "Answer the highlighted questions to continue.");
+    });
+    $("#back3").addEventListener("click", () => showStep(2));
+
+    // Submit
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if(!validateStep(3)){ toast("Almost done", "Please complete the highlighted fields."); return; }
+
+      const data = Object.fromEntries(new FormData(form).entries());
+      console.log("Lead captured:", data);
+
+      const cardBody = form.closest(".card-body");
+      cardBody.innerHTML = `
+        <div style="padding:6px 2px">
+          <div class="kicker" style="background:rgba(119,255,180,.10); border-color:rgba(119,255,180,.18); color:rgba(119,255,180,.95)">
+            ✅ Spot Requested
+          </div>
+          <h2 style="margin-top:14px">You’re locked in for next steps.</h2>
+          <p class="lead" style="margin-top:8px; max-width:70ch">
+            We’ll confirm availability and send onboarding details shortly.
+            Want to move faster? Call/text us now.
+          </p>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px">
+            <a class="btn" href="tel:+10000000000" style="max-width:420px; display:inline-block">Call/Text Now</a>
+            <a class="btn secondary" href="#facilities" style="max-width:420px; display:inline-block">See Facilities</a>
+          </div>
+
+          <div style="margin-top:16px; color:rgba(255,255,255,.6); font-size:13.5px; line-height:1.7">
+            <b>What happens next:</b>
+            <ol style="margin:8px 0 0; padding-left:18px">
+              <li>We confirm your spot & preferred time.</li>
+              <li>You receive a quick intake link.</li>
+              <li>You start with a coach-led onboarding session.</li>
+            </ol>
+          </div>
+        </div>
+      `;
+      toast("Submitted ✅", "We’ll reach out shortly to confirm your coaching slot.");
+    });
+
+    // Facilities lightbox
+    const lightbox = $("#lightbox");
+    const lightboxImg = $("#lightboxImg");
+    const closeBtn = $(".lightbox-close");
+
+    $$(".fac-card").forEach(card => {
+      card.addEventListener("click", () => {
+        const full = card.getAttribute("data-full");
+        lightboxImg.src = full;
+        lightbox.classList.add("show");
+        lightbox.setAttribute("aria-hidden", "false");
+      });
+    });
+
+    function closeLightbox(){
+      lightbox.classList.remove("show");
+      lightbox.setAttribute("aria-hidden", "true");
+      lightboxImg.src = "";
+    }
+
+    closeBtn.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (e) => { if(e.target === lightbox) closeLightbox(); });
+    document.addEventListener("keydown", (e) => {
+      if(e.key === "Escape" && lightbox.classList.contains("show")) closeLightbox();
+    });
+
+    // Image fallback
+    const fallback =
+      "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='700'%3E%3Cdefs%3E%3CradialGradient id='g' cx='30%25' cy='20%25'%3E%3Cstop offset='0' stop-color='%237DE6FF' stop-opacity='.25'/%3E%3Cstop offset='1' stop-color='%23070A10'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='1200' height='700' fill='url(%23g)'/%3E%3Ctext x='60' y='120' fill='rgba(255,255,255,.85)' font-family='Arial' font-size='44'%3EFACILITY PHOTO%3C/text%3E%3Ctext x='60' y='180' fill='rgba(255,255,255,.55)' font-family='Arial' font-size='22'%3EReplace with your real gym image%3C/text%3E%3C/svg%3E";
+
+    $$("img").forEach(img => {
+      img.addEventListener("error", () => { img.src = fallback; });
+    });
+
+    // Daily reset countdown (to midnight)
+    const countdownEl = document.getElementById("countdown");
+    function getTimeUntilMidnight(){
+      const now = new Date();
+      const midnight = new Date();
+      midnight.setHours(24,0,0,0);
+      const diff = midnight - now;
+
+      const hours = Math.floor(diff / (1000 * 60 * 60));
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      return {
+        hours: String(hours).padStart(2, "0"),
+        minutes: String(minutes).padStart(2, "0"),
+        seconds: String(seconds).padStart(2, "0")
+      };
+    }
+    function startCountdown(){
+      function update(){
+        const t = getTimeUntilMidnight();
+        countdownEl.textContent = `${t.hours}:${t.minutes}:${t.seconds}`;
+      }
+      update();
+      setInterval(update, 1000);
+    }
+    startCountdown();
+
+    // Apply glow-hover to all "boxy" components automatically (future-proof)
+    const glowTargets = [
+      ".card", ".feature", ".quote", ".plan",
+      ".fac-card", "details", ".toast",
+      ".pill", ".kicker"
+    ];
+    glowTargets.forEach(sel => $$(sel).forEach(el => el.classList.add("glow-hover")));
+
+    // Start
+    showStep(1);
+  </script>
+</body>
+</html>

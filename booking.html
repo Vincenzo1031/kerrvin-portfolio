@@ -1,0 +1,1584 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Aurum International Airport (AIA) — Luxury booking for VIP airport services and hotel add-ons." />
+  <title>Aurum International Airport (AIA) — Luxury Booking</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #070707;
+      --bg2: rgba(255,255,255,0.05);
+      --card: rgba(255,255,255,0.06);
+      --text: #F8F5EF;
+      --muted: #A6A6A6;
+      --gold: #C8A96A;
+      --gold2:#e2c98e;
+      --border: rgba(255,255,255,0.14);
+      --shadow: 0 20px 60px rgba(0,0,0,0.35);
+      --radius: 18px;
+      --radius2: 24px;
+      --ease: cubic-bezier(.2,.8,.2,1);
+      --t150: 150ms;
+      --t250: 250ms;
+      --t600: 600ms;
+    }
+
+    .light {
+      --bg: #F8F5EF;
+      --bg2: rgba(0,0,0,0.04);
+      --card: rgba(0,0,0,0.06);
+      --text: #070707;
+      --muted: rgba(0,0,0,0.6);
+      --border: rgba(0,0,0,0.14);
+      --shadow: 0 20px 60px rgba(0,0,0,0.12);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x:hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+    input, select, textarea {
+      width: 100%;
+      padding: 14px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(0,0,0,0.25);
+      color: var(--text);
+      outline: none;
+      transition: transform var(--t150) var(--ease), background var(--t150) var(--ease);
+    }
+    .light input, .light select, .light textarea {
+      background: rgba(255,255,255,0.7);
+    }
+    input:focus, select:focus, textarea:focus{
+      border-color: rgba(200,169,106,0.9);
+      box-shadow: 0 0 0 4px rgba(200,169,106,0.18);
+    }
+
+    .container{
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    .topbar{
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      border-bottom: 1px solid var(--border);
+      background: rgba(0,0,0,0.35);
+      backdrop-filter: blur(14px);
+    }
+    .light .topbar{
+      background: rgba(255,255,255,0.55);
+    }
+
+    .topbar-inner{
+      display:flex;
+      justify-content: space-between;
+      align-items:center;
+      padding: 12px 0;
+      gap: 12px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap: 12px;
+      min-width: 260px;
+    }
+
+    .brand img{
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 1px solid rgba(255,255,255,0.18);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.35);
+    }
+    .light .brand img{
+      border-color: rgba(0,0,0,0.14);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.12);
+    }
+
+    .brand-title{
+      display:flex;
+      flex-direction:column;
+      line-height:1.1;
+    }
+    .brand-title .name{
+      font-family: "Playfair Display";
+      font-size: 16px;
+      letter-spacing: 0.3px;
+      display:flex;
+      align-items:baseline;
+      gap:8px;
+      white-space: nowrap;
+    }
+    .brand-title .tag{
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .brand-title .sub{
+      font-size: 11px;
+      color: rgba(255,255,255,0.60);
+      margin-top: 2px;
+      max-width: none;
+    }
+    .light .brand-title .sub{
+      color: rgba(0,0,0,0.55);
+    }
+
+    .actions{
+      display:flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .pill{
+      border: 1px solid var(--border);
+      background: var(--bg2);
+      padding: 10px 14px;
+      border-radius: 999px;
+      cursor:pointer;
+      font-size: 13px;
+      color: var(--text);
+      transition: transform var(--t250) var(--ease), background var(--t250) var(--ease);
+      user-select:none;
+    }
+    .pill:hover{ transform: translateY(-1px); background: rgba(255,255,255,0.10); }
+    .light .pill:hover { background: rgba(0,0,0,0.06); }
+
+    .hero{
+      min-height: 92vh;
+      display:flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 26px 0 34px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        linear-gradient(180deg, rgba(0,0,0,0.60), rgba(0,0,0,0.94)),
+        url("bookinghotelairport.png");
+      background-size: cover;
+      background-position:center;
+      transform: scale(1.05);
+      filter: contrast(1.02) saturate(1.05);
+      z-index: -1;
+      transition: filter var(--t600) var(--ease);
+    }
+    .light .hero::before{
+      background:
+        linear-gradient(180deg, rgba(248,245,239,0.25), rgba(248,245,239,0.92)),
+        url("bookinghotelairport.png");
+      filter: contrast(1) saturate(1);
+    }
+
+    .hero-headline{
+      margin-top: 48px;
+      max-width: 820px;
+    }
+    h1{
+      font-family:"Playfair Display";
+      font-size: 44px;
+      line-height: 1.05;
+      margin: 0 0 14px;
+      letter-spacing: -0.4px;
+    }
+    .gold{ color: var(--gold); }
+    p{
+      margin:0;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 15px;
+      max-width: 680px;
+    }
+
+    .card{
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius2);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    label{
+      display:block;
+      font-size: 12px;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 8px;
+    }
+    .light label{
+      color: rgba(0,0,0,0.6);
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: none;
+      cursor:pointer;
+      font-weight: 600;
+      transition: transform var(--t250) var(--ease), opacity var(--t250) var(--ease);
+      user-select:none;
+    }
+    .btn-primary{
+      background: var(--gold);
+      color: #121212;
+    }
+    .btn-primary:hover{ transform: translateY(-1px); opacity: 0.96; }
+    .btn-ghost{
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-ghost:hover{ transform: translateY(-1px); }
+
+    .trust{
+      display:flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+      color: rgba(255,255,255,0.72);
+      font-size: 12px;
+    }
+    .light .trust{
+      color: rgba(0,0,0,0.65);
+    }
+
+    .section{
+      padding: 56px 0;
+    }
+    h2{
+      font-family:"Playfair Display";
+      font-size: 32px;
+      margin: 0;
+      letter-spacing: -0.2px;
+    }
+    .sub{
+      margin-top: 12px;
+      color: var(--muted);
+      max-width: 720px;
+    }
+
+    .services{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .service{
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+      transition: transform var(--t250) var(--ease), background var(--t250) var(--ease);
+      cursor:pointer;
+      user-select:none;
+    }
+    .service:hover{
+      transform: translateY(-2px);
+      background: rgba(255,255,255,0.08);
+    }
+    .service.active{
+      border-color: rgba(200,169,106,0.95);
+      background: rgba(200,169,106,0.12);
+    }
+    .service h3{
+      margin:0;
+      font-size: 15px;
+    }
+    .service p{
+      margin-top: 6px;
+      font-size: 13px;
+    }
+    .meta{
+      display:flex;
+      justify-content: space-between;
+      margin-top: 12px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.72);
+    }
+    .light .meta { color: rgba(0,0,0,0.65); }
+
+    .wizard{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    .stepper{
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .step-tag{
+      font-size: 12px;
+      color: rgba(255,255,255,0.7);
+    }
+    .light .step-tag{ color: rgba(0,0,0,0.6); }
+
+    .step-actions{
+      display:flex;
+      gap: 10px;
+    }
+
+    .summary{
+      position: sticky;
+      top: 86px;
+      align-self: start;
+    }
+    .row{
+      display:flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      margin: 10px 0;
+      color: rgba(255,255,255,0.8);
+    }
+    .light .row{ color: rgba(0,0,0,0.75); }
+
+    .divider{
+      border-top: 1px solid var(--border);
+      margin: 14px 0;
+    }
+
+    .view { display:none; }
+    .view.active { display:block; animation: fadeIn var(--t600) var(--ease); }
+    @keyframes fadeIn { from { opacity:0; transform: translateY(6px);} to { opacity:1; transform: translateY(0);} }
+
+    .toast{
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 999;
+      max-width: 520px;
+      width: calc(100% - 24px);
+      background: rgba(0,0,0,0.75);
+      border: 1px solid rgba(255,255,255,0.18);
+      backdrop-filter: blur(12px);
+      padding: 12px 14px;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      display:none;
+    }
+    .light .toast{
+      background: rgba(255,255,255,0.75);
+      border-color: rgba(0,0,0,0.15);
+    }
+    .toast.show { display:block; animation: fadeIn var(--t250) var(--ease); }
+    .toast strong{ color: var(--gold2); }
+    .light .toast strong{ color: #9a7a2f; }
+
+    .chat{
+      margin-top: 18px;
+      display:flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .chatlog{
+      max-height: 220px;
+      overflow:auto;
+      padding-right: 6px;
+      display:flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .bubble{
+      padding: 10px 12px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: rgba(0,0,0,0.32);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .light .bubble{
+      background: rgba(255,255,255,0.65);
+    }
+    .bubble.assistant{
+      border-color: rgba(200,169,106,0.35);
+    }
+    .chatrow{
+      display:flex;
+      gap: 10px;
+      align-items:center;
+    }
+
+    table{
+      width:100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+    th, td{
+      text-align:left;
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th{ color: rgba(255,255,255,0.75); font-weight: 600; font-size: 12px; }
+    .light th{ color: rgba(0,0,0,0.6); }
+
+    @media (min-width: 900px){
+      h1 { font-size: 58px; }
+      .grid { grid-template-columns: 1fr 1fr 1fr; }
+      .services { grid-template-columns: 1fr 1fr 1fr; }
+      .wizard { grid-template-columns: 1.6fr 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <!-- TOP LEFT LOGO -->
+      <div class="brand">
+        <img src="aurumAIA.png" alt="Aurum International Airport Logo">
+        <div class="brand-title">
+          <div class="name">
+            Aurum International Airport <span class="tag">(AIA)</span>
+          </div>
+          <div class="sub">Private Terminal Experience</div>
+        </div>
+      </div>
+
+      <!-- ACTIONS -->
+      <div class="actions">
+        <!-- Sound button shows the current action -->
+        <button class="pill" id="soundBtn" aria-label="Toggle sound ambience">Sound Off</button>
+        <button class="pill" id="themeBtn" aria-label="Toggle theme">Dark Mode</button>
+        <button class="pill" id="navHome">Home</button>
+        <button class="pill" id="navDashboard">My Bookings</button>
+        <button class="pill" id="navAdmin">Admin</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <!-- VIEWS -->
+  <div id="view-home" class="view active">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-headline">
+          <h1>Your airport experience,<br> reimagined as a <span class="gold">private terminal</span>.</h1>
+          <p>
+            Book VIP lounge suites, fast-track immigration, meet & greet, porter, concierge and transfer —
+            seamlessly, calmly, and with complete pricing transparency.
+          </p>
+
+          <div class="card" style="margin-top: 22px;">
+            <div class="grid">
+              <div>
+                <label>Travel date</label>
+                <input type="date" id="homeDate" />
+              </div>
+              <div>
+                <label>Flight number</label>
+                <input id="homeFlight" placeholder="e.g., SQ 321" />
+              </div>
+              <div>
+                <label>Travelers</label>
+                <select id="homeTravelers">
+                  <option value="1">1 traveler</option>
+                  <option value="2">2 travelers</option>
+                  <option value="3">3 travelers</option>
+                  <option value="4">4 travelers</option>
+                  <option value="5">5 travelers</option>
+                  <option value="6">6 travelers</option>
+                </select>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top: 12px;">
+              <button class="btn btn-primary" id="startBooking">Begin VIP Booking</button>
+              <button class="btn btn-ghost" id="quickBundle">Choose a curated bundle</button>
+            </div>
+
+            <div class="trust">
+              <div>✔ Demo checkout (client-ready)</div>
+              <div>✔ Concierge voice</div>
+              <div>✔ Instant confirmation (demo)</div>
+              <div>✔ Policies up-front</div>
+            </div>
+          </div>
+        </div>
+
+        <p style="margin-top: 18px; font-size: 12px; color: rgba(255,255,255,0.55);">
+          “Welcome home.” — Aurum Concierge
+        </p>
+      </div>
+    </section>
+
+    <!-- SERVICES PREVIEW -->
+    <section class="section">
+      <div class="container">
+        <h2>Services curated for seamless travel.</h2>
+        <p class="sub">
+          Select only what you need — or allow your concierge to design the perfect route through AIA.
+        </p>
+
+        <div class="services" id="servicesPreview"></div>
+
+        <div class="card" style="margin-top: 16px;">
+          <strong style="font-size: 14px;">VIP Promise</strong>
+          <p style="margin-top: 8px;">
+            Every booking is designed with quiet precision — clear pricing, fewer steps, and concierge-level care.
+          </p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- VIEW: BOOKING -->
+  <div id="view-book" class="view">
+    <section class="section">
+      <div class="container">
+        <h2 style="margin-bottom:12px;">Reserve your Aurum experience.</h2>
+        <p class="sub">A few thoughtful details — then your concierge confirms timing. Pricing and policies are shown before checkout.</p>
+
+        <div class="wizard">
+          <!-- Left -->
+          <div class="card">
+            <div class="stepper">
+              <div class="step-tag" id="stepTag">Step 1 of 4</div>
+              <div class="step-actions">
+                <button class="btn btn-ghost" id="backBtn">Back</button>
+                <button class="btn btn-primary" id="nextBtn">Continue</button>
+              </div>
+            </div>
+
+            <div id="step1" class="stepPanel">
+              <div class="grid" style="margin-top:8px;">
+                <div>
+                  <label>Travel date</label>
+                  <input type="date" id="travelDate" />
+                </div>
+                <div>
+                  <label>Flight number</label>
+                  <input id="flightNumber" placeholder="e.g., SQ 321" />
+                </div>
+                <div>
+                  <label>Travelers</label>
+                  <select id="travelers">
+                    <option value="1">1 traveler</option>
+                    <option value="2">2 travelers</option>
+                    <option value="3">3 travelers</option>
+                    <option value="4">4 travelers</option>
+                    <option value="5">5 travelers</option>
+                    <option value="6">6 travelers</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="card" style="margin-top:14px; background: rgba(0,0,0,0.25);">
+                <strong style="font-size:14px;">Concierge note</strong>
+                <p style="margin-top:8px;">
+                  We’ll confirm optimal timing based on terminal routing and flight changes. You can add preferences later.
+                </p>
+              </div>
+            </div>
+
+            <div id="step2" class="stepPanel" style="display:none;">
+              <strong style="font-size:14px;">Select services</strong>
+              <p style="margin-top:8px;">
+                Choose what matters. Your concierge confirms timing & availability after confirmation.
+              </p>
+              <div class="services" id="servicesList"></div>
+            </div>
+
+            <div id="step3" class="stepPanel" style="display:none;">
+              <strong style="font-size:14px;">Optional hotel (same checkout)</strong>
+              <p style="margin-top:8px;">
+                Add a luxury stay without leaving checkout. One receipt, one concierge.
+              </p>
+
+              <div style="display:flex; gap:10px; align-items:center; margin-top:12px; flex-wrap:wrap;">
+                <div style="min-width:160px;">
+                  <label>Nights</label>
+                  <select id="hotelNights">
+                    <option value="1">1 night</option>
+                    <option value="2">2 nights</option>
+                    <option value="3">3 nights</option>
+                    <option value="4">4 nights</option>
+                  </select>
+                </div>
+                <button class="btn btn-ghost" id="clearHotel">No hotel</button>
+              </div>
+
+              <div class="services" id="hotelList"></div>
+            </div>
+
+            <div id="step4" class="stepPanel" style="display:none;">
+              <strong style="font-size:14px;">Review + Checkout</strong>
+              <p style="margin-top:8px;">
+                Apply promo codes and continue to the compliance-friendly checkout flow.
+              </p>
+
+              <div style="margin-top:14px;">
+                <label>Promo code</label>
+                <div style="display:flex; gap:10px;">
+                  <input id="promoCode" placeholder="AURUM10 or SUITE50" />
+                  <button class="btn btn-ghost" id="applyPromo">Apply</button>
+                </div>
+                <p id="promoMsg" style="margin-top:8px; font-size:13px;"></p>
+              </div>
+
+              <div class="card" style="margin-top:14px; background: rgba(0,0,0,0.25);">
+                <strong style="font-size:14px;">Ready to checkout</strong>
+                <p style="margin-top:8px;">
+                  You’ll confirm policies, identity details, and finalize a demo checkout.
+                </p>
+                <button class="btn btn-primary" style="margin-top:12px; width:100%;" id="goCheckout">
+                  Proceed to Checkout
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Summary -->
+          <div class="card summary">
+            <strong style="font-size:14px;">Your Summary</strong>
+            <p style="margin-top:8px;">Clear, upfront pricing — receipt stored in dashboard.</p>
+
+            <div class="divider"></div>
+            <div class="row"><span>Date</span><span id="sumDate">—</span></div>
+            <div class="row"><span>Flight</span><span id="sumFlight">—</span></div>
+            <div class="row"><span>Travelers</span><span id="sumTravelers">1</span></div>
+
+            <div class="divider"></div>
+            <div id="sumItems"></div>
+
+            <div class="divider"></div>
+            <div class="row"><span>Services subtotal</span><span id="sumServices">$0</span></div>
+            <div class="row"><span>Hotel subtotal</span><span id="sumHotel">$0</span></div>
+            <div class="row" id="discountRow" style="display:none;"><span>Promo discount</span><span id="sumDiscount">-$0</span></div>
+            <div class="row" style="font-weight:700; font-size:15px;">
+              <span>Total</span><span id="sumTotal" style="color:var(--gold);">$0</span>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="chat">
+              <strong style="font-size:14px;">Personal Concierge</strong>
+              <div class="chatlog" id="chatlog"></div>
+              <div class="chatrow">
+                <input id="chatInput" placeholder="Ask about upgrades, bundles, timing…" />
+                <button class="btn btn-primary" id="chatSend" style="padding: 12px 14px;">Send</button>
+              </div>
+              <p style="font-size:12px;">Concierge chat is mocked for demo (can be connected to real AI later).</p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- VIEW: CHECKOUT -->
+  <div id="view-checkout" class="view">
+    <section class="section">
+      <div class="container">
+        <h2>Secure checkout</h2>
+        <p class="sub">
+          Confirm identity and accept policies. This is demo checkout; production can connect to Stripe.
+        </p>
+
+        <div class="wizard">
+          <div class="card">
+            <strong style="font-size:14px;">Policies & transparency</strong>
+            <p style="margin-top:10px; font-size: 14px;">
+              <span style="color:var(--gold); font-weight:600;">Cancellation:</span>
+              Cancellations within 6 hours of service start may be non-refundable due to staffing and premium access reservations.
+            </p>
+            <p style="margin-top:10px; font-size: 14px;">
+              <span style="color:var(--gold); font-weight:600;">Identity:</span>
+              We request identity details solely for service coordination and airport security protocols.
+            </p>
+            <p style="margin-top:10px; font-size: 14px;">
+              <span style="color:var(--gold); font-weight:600;">Data:</span>
+              Payment details are not stored in this demo. In production, Stripe handles payments securely.
+            </p>
+
+            <div class="divider"></div>
+
+            <strong style="font-size:14px;">Identity for receipt</strong>
+            <div class="grid" style="margin-top:12px;">
+              <div>
+                <label>Full name</label>
+                <input id="idName" placeholder="As it appears on travel documents" />
+              </div>
+              <div>
+                <label>Email</label>
+                <input id="idEmail" placeholder="For receipt and concierge" />
+              </div>
+              <div>
+                <label>Concierge notes (optional)</label>
+                <input id="idNotes" placeholder="Quiet suite, dietary, mobility support, etc." />
+              </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <strong style="font-size:14px;">Compliance confirmations</strong>
+            <div style="margin-top:12px; display:flex; flex-direction:column; gap:10px; font-size:14px; color: var(--muted);">
+              <label style="display:flex; gap:10px; align-items:flex-start;">
+                <input type="checkbox" id="termsAccepted" />
+                <span>I accept the Terms of Service.</span>
+              </label>
+              <label style="display:flex; gap:10px; align-items:flex-start;">
+                <input type="checkbox" id="policyAccepted" />
+                <span>I acknowledge the Cancellation Policy.</span>
+              </label>
+              <label style="display:flex; gap:10px; align-items:flex-start;">
+                <input type="checkbox" id="privacyAccepted" />
+                <span>I accept the Privacy Policy.</span>
+              </label>
+            </div>
+
+            <button class="btn btn-primary" style="margin-top:16px; width:100%;" id="finalizeBtn">
+              Finalize Booking (Demo Checkout)
+            </button>
+
+            <p id="checkoutError" style="margin-top:10px; font-size:13px; color:#ffb3b3;"></p>
+          </div>
+
+          <div class="card summary">
+            <strong style="font-size:14px;">Final review</strong>
+            <div class="divider"></div>
+            <div id="checkoutItems"></div>
+            <div class="divider"></div>
+            <div class="row"><span>Total</span><span id="checkoutTotal" style="color:var(--gold); font-weight:800;">$0</span></div>
+            <p style="font-size:12px; margin-top:10px;">
+              You’ll receive a confirmation ID and a stored receipt in your dashboard.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- VIEW: CONFIRMATION -->
+  <div id="view-confirmation" class="view">
+    <section class="section">
+      <div class="container">
+        <h2>Confirmed. Welcome home.</h2>
+        <p class="sub">
+          Your concierge will follow up shortly to confirm timing and routing (demo message).
+        </p>
+
+        <div class="wizard" style="margin-top: 18px;">
+          <div class="card">
+            <strong style="font-size:14px;">Confirmation details</strong>
+            <div class="divider"></div>
+            <div class="row"><span>Confirmation ID</span><span id="confId" style="font-family: monospace;"></span></div>
+            <div class="row"><span>Status</span><span class="gold" style="font-weight:700;">CONFIRMED (Demo)</span></div>
+            <div class="row"><span>Identity</span><span id="confIdentity"></span></div>
+
+            <div class="divider"></div>
+            <strong style="font-size:14px;">Next steps</strong>
+            <p style="margin-top:10px;">
+              • Concierge verifies schedule and touchpoint.<br>
+              • Receipt is stored in “My Bookings”.<br>
+              • You may start another reservation anytime.
+            </p>
+
+            <div style="display:flex; gap:10px; margin-top:16px; flex-wrap:wrap;">
+              <button class="btn btn-primary" id="goDashboard">View My Bookings</button>
+              <button class="btn btn-ghost" id="newBooking">Book another</button>
+            </div>
+          </div>
+
+          <div class="card summary">
+            <strong style="font-size:14px;">Receipt summary</strong>
+            <div class="divider"></div>
+            <div id="confItems"></div>
+            <div class="divider"></div>
+            <div class="row"><span>Total</span><span id="confTotal" style="color:var(--gold); font-weight:800;">$0</span></div>
+            <p style="font-size:12px; margin-top:10px;">Policy/terms/privacy acceptance recorded (demo-only).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- VIEW: DASHBOARD -->
+  <div id="view-dashboard" class="view">
+    <section class="section">
+      <div class="container">
+        <h2>Your bookings</h2>
+        <p class="sub">Receipts and confirmation IDs are stored here (demo: saved in your browser).</p>
+
+        <div class="card" style="margin-top: 18px;">
+          <strong style="font-size:14px;">Stored bookings</strong>
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Confirmation ID</th>
+                <th>Identity</th>
+                <th>Total</th>
+                <th>Services</th>
+              </tr>
+            </thead>
+            <tbody id="bookingsTable"></tbody>
+          </table>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
+            <button class="btn btn-primary" id="dashNew">New Booking</button>
+            <button class="btn btn-ghost" id="clearData">Clear Demo Data</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- VIEW: ADMIN -->
+  <div id="view-admin" class="view">
+    <section class="section">
+      <div class="container">
+        <h2>Admin (Demo)</h2>
+        <p class="sub">
+          Local-only admin tools for client demos. Production version can connect to database + Stripe + audit exports.
+        </p>
+
+        <div class="wizard" style="margin-top:18px;">
+          <div class="card">
+            <strong style="font-size:14px;">Availability simulation</strong>
+            <div class="divider"></div>
+
+            <label>Set service availability (demo)</label>
+            <select id="adminAvailability">
+              <option value="high">High availability (default)</option>
+              <option value="limited">Limited (max 3 services)</option>
+              <option value="closed">Closed (only concierge/private jet)</option>
+            </select>
+
+            <div class="divider"></div>
+
+            <label>Promo codes (demo)</label>
+            <p style="margin-top:8px;">
+              <strong>AURUM10</strong> — 10% off<br>
+              <strong>SUITE50</strong> — $50 off
+            </p>
+
+            <div style="display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;">
+              <button class="btn btn-primary" id="adminSave">Save settings</button>
+              <button class="btn btn-ghost" id="adminReset">Reset</button>
+            </div>
+          </div>
+
+          <div class="card summary">
+            <strong style="font-size:14px;">Recent bookings</strong>
+            <div class="divider"></div>
+            <div id="adminBookings"></div>
+            <p style="font-size:12px; margin-top:10px;">
+              Tip: For client demos, open Admin to show “operations oversight”.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    /* ============================================================
+       AURUM LUXURY BOOKING (SINGLE FILE DEMO APP)
+       Files needed in same folder:
+       - aurumAIA.png (logo)
+       - sound.mp3 (music)
+       ============================================================ */
+
+    /* --------------------------
+       Catalog (Demo)
+       -------------------------- */
+    const SERVICES = [
+      { id: "transfer", name: "Aurum Transfer", desc: "Private chauffeured transfer with discreet arrival.", price: 180, duration: "45 min" },
+      { id: "vip-lounge", name: "Aurum VIP Lounge", desc: "Private suites, spa showers, à la carte dining.", price: 95, duration: "2 hrs" },
+      { id: "fast-track", name: "Fast-Track Immigration", desc: "Priority lane with escort and document support.", price: 75, duration: "30 min" },
+      { id: "meet-greet", name: "Meet & Greet", desc: "Personal concierge greets you at gate or curb.", price: 65, duration: "20 min" },
+      { id: "porter", name: "Baggage Porter", desc: "White-glove baggage handling to transfer or lounge.", price: 45, duration: "20 min" },
+      { id: "concierge", name: "Concierge Assistance", desc: "Dining, last-minute arrangements, upgrades.", price: 35, duration: "30 min" },
+      { id: "private-jet", name: "Private Jet Request", desc: "Request routing & aircraft options (quote after request).", price: 0, duration: "Request" }
+    ];
+
+    const HOTELS = [
+      { id: "aurum-sky", name: "Aurum Sky Residences", location: "On-Airport Premium Wing", desc: "One floor above your gate. Calm, quiet, immaculate.", nightly: 380 },
+      { id: "maison-etoile", name: "Maison Étoile", location: "City, 15 minutes by transfer", desc: "Quiet luxury with curated scents and linen service.", nightly: 250 }
+    ];
+
+    const PROMOS = {
+      "AURUM10": { type: "percent", value: 10 },
+      "SUITE50": { type: "amount", value: 50 }
+    };
+
+    /* --------------------------
+       State (Demo)
+       -------------------------- */
+    const state = {
+      step: 1,
+      travelDate: "",
+      flightNumber: "",
+      travelers: 1,
+      selectedServices: [],
+      selectedHotel: null,
+      hotelNights: 1,
+      promoCode: "",
+      availabilityMode: localStorage.getItem("aia_availability") || "high",
+      identity: { name: "", email: "", notes: "" },
+      accept: { terms:false, policy:false, privacy:false }
+    };
+
+    /* --------------------------
+       Helpers
+       -------------------------- */
+    const $ = (id) => document.getElementById(id);
+
+    function money(n){ return new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(n); }
+
+    function toast(msg){
+      const t = $("toast");
+      t.innerHTML = msg;
+      t.classList.add("show");
+      setTimeout(()=>t.classList.remove("show"), 2600);
+    }
+
+    function go(viewId){
+      document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
+      $(viewId).classList.add("active");
+      window.scrollTo({top:0, behavior:"smooth"});
+    }
+
+    function setStep(n){
+      state.step = n;
+      $("stepTag").textContent = `Step ${state.step} of 4`;
+      ["step1","step2","step3","step4"].forEach((s,i)=>{
+        $(s).style.display = (i+1===state.step) ? "block" : "none";
+      });
+      $("backBtn").style.display = state.step === 1 ? "none" : "inline-flex";
+      $("nextBtn").style.display = state.step === 4 ? "none" : "inline-flex";
+      updateSummary();
+    }
+
+    function availabilityOk(){
+      if (state.availabilityMode === "high") return true;
+      if (state.availabilityMode === "limited") {
+        return state.selectedServices.length <= 3;
+      }
+      if (state.availabilityMode === "closed") {
+        return state.selectedServices.every(id => (id === "concierge" || id === "private-jet"));
+      }
+      return true;
+    }
+
+    function calcTotals(){
+      const travelerCount = Number(state.travelers) || 1;
+      const serviceSubtotal = state.selectedServices
+        .map(id => SERVICES.find(s=>s.id===id))
+        .reduce((sum,s)=> sum + (s ? s.price : 0), 0) * travelerCount;
+
+      const hotelSubtotal = state.selectedHotel
+        ? (HOTELS.find(h=>h.id===state.selectedHotel)?.nightly || 0) * Number(state.hotelNights || 1)
+        : 0;
+
+      const prePromo = serviceSubtotal + hotelSubtotal;
+
+      let discount = 0;
+      const promo = state.promoCode ? PROMOS[state.promoCode.toUpperCase()] : null;
+      if (promo){
+        if (promo.type==="percent") discount = prePromo * (promo.value/100);
+        if (promo.type==="amount") discount = promo.value;
+        discount = Math.min(discount, prePromo);
+      }
+
+      const total = Math.max(0, prePromo - discount);
+      return { serviceSubtotal, hotelSubtotal, discount, total };
+    }
+
+    function updateSummary(){
+      $("sumDate").textContent = state.travelDate || "—";
+      $("sumFlight").textContent = state.flightNumber || "—";
+      $("sumTravelers").textContent = state.travelers || 1;
+
+      const { serviceSubtotal, hotelSubtotal, discount, total } = calcTotals();
+
+      const items = [];
+      state.selectedServices.forEach(id=>{
+        const s = SERVICES.find(x=>x.id===id);
+        if (!s) return;
+        items.push({ name:s.name, value: s.price===0 ? "Request" : money(s.price)+" / traveler" });
+      });
+      if (state.selectedHotel){
+        const h = HOTELS.find(x=>x.id===state.selectedHotel);
+        if (h) items.push({ name: `${h.name} (${state.hotelNights} night${state.hotelNights>1?"s":""})`, value: money(h.nightly)+" / night" });
+      }
+
+      $("sumItems").innerHTML = items.length
+        ? items.map(it=> `<div class="row"><span>${it.name}</span><span>${it.value}</span></div>`).join("")
+        : `<p style="font-size:13px;color:var(--muted);">No items selected yet.</p>`;
+
+      $("sumServices").textContent = money(serviceSubtotal);
+      $("sumHotel").textContent = money(hotelSubtotal);
+
+      if (discount > 0){
+        $("discountRow").style.display = "flex";
+        $("sumDiscount").textContent = "-" + money(discount);
+      } else {
+        $("discountRow").style.display = "none";
+      }
+      $("sumTotal").textContent = money(total);
+    }
+
+    /* --------------------------
+       Render: Services & Hotels
+       -------------------------- */
+    function renderServicesPreview(){
+      $("servicesPreview").innerHTML = SERVICES.map(s=>`
+        <div class="service" style="cursor:default;">
+          <h3>${s.name}</h3>
+          <p>${s.desc}</p>
+          <div class="meta"><span>${s.price===0 ? "Request" : money(s.price)}</span><span>${s.duration}</span></div>
+        </div>
+      `).join("");
+    }
+
+    function renderServicesList(){
+      $("servicesList").innerHTML = SERVICES.map(s=>{
+        const active = state.selectedServices.includes(s.id);
+        return `
+          <div class="service ${active ? "active" : ""}" data-id="${s.id}">
+            <h3>${s.name}</h3>
+            <p>${s.desc}</p>
+            <div class="meta"><span>${s.price===0 ? "Request" : money(s.price)}</span><span>${s.duration}</span></div>
+          </div>
+        `;
+      }).join("");
+
+      document.querySelectorAll("#servicesList .service").forEach(el=>{
+        el.addEventListener("click", ()=>{
+          const id = el.getAttribute("data-id");
+          if (!id) return;
+
+          if (state.selectedServices.includes(id)){
+            state.selectedServices = state.selectedServices.filter(x=>x!==id);
+          } else {
+            state.selectedServices.push(id);
+          }
+
+          if (!availabilityOk()){
+            state.selectedServices = state.selectedServices.filter(x=>x!==id);
+            toast(`<strong>Limited availability.</strong> Please choose fewer services or ask concierge.`);
+          }
+
+          renderServicesList();
+          updateSummary();
+        });
+      });
+    }
+
+    function renderHotels(){
+      $("hotelList").innerHTML = HOTELS.map(h=>{
+        const active = state.selectedHotel === h.id;
+        return `
+          <div class="service ${active ? "active" : ""}" data-hotel="${h.id}">
+            <h3>${h.name}</h3>
+            <p style="font-size:12px;margin-top:4px;color:var(--muted);">${h.location}</p>
+            <p>${h.desc}</p>
+            <div class="meta"><span>${money(h.nightly)} / night</span><span>Optional</span></div>
+          </div>
+        `;
+      }).join("");
+
+      document.querySelectorAll("#hotelList .service").forEach(el=>{
+        el.addEventListener("click", ()=>{
+          const id = el.getAttribute("data-hotel");
+          state.selectedHotel = (state.selectedHotel===id) ? null : id;
+          renderHotels();
+          updateSummary();
+        });
+      });
+    }
+
+    /* --------------------------
+       Concierge Chat (Mock)
+       -------------------------- */
+    const chat = {
+      messages: [{ role:"assistant", text:"Welcome home. Shall I arrange transfer, lounge, or fast-track first?" }]
+    };
+
+    function renderChat(){
+      $("chatlog").innerHTML = chat.messages.map(m=>{
+        return `<div class="bubble ${m.role}"><strong>${m.role==="assistant"?"Concierge":"You"}:</strong> ${m.text}</div>`;
+      }).join("");
+      $("chatlog").scrollTop = $("chatlog").scrollHeight;
+    }
+
+    function conciergeReply(userText){
+      const t = userText.toLowerCase();
+      if (t.includes("hotel")){
+        return "Certainly. I recommend pairing the on-airport residence with VIP Lounge access for seamless comfort. Would you like that added?";
+      }
+      if (t.includes("fast") || t.includes("immigration")){
+        return "Fast-Track is an excellent choice. Pairing it with Meet & Greet ensures a flawless handoff. Shall I add it?";
+      }
+      if (t.includes("transfer")){
+        return "Understood. For the most discreet arrival, I recommend Transfer + Porter. Would you like both added?";
+      }
+      if (t.includes("private jet")){
+        return "Absolutely. I can initiate a charter request. May I confirm passenger count and preferred departure window?";
+      }
+      return "Noted. For a seamless experience, I recommend adding Meet & Greet. Would you like me to include it?";
+    }
+
+    /* --------------------------
+       Storage (local demo)
+       -------------------------- */
+    function loadBookings(){
+      return JSON.parse(localStorage.getItem("aia_bookings") || "[]");
+    }
+    function saveBookings(bookings){
+      localStorage.setItem("aia_bookings", JSON.stringify(bookings));
+    }
+    function addBooking(record){
+      const bookings = loadBookings();
+      bookings.unshift(record);
+      saveBookings(bookings);
+    }
+
+    function renderDashboard(){
+      const bookings = loadBookings();
+      $("bookingsTable").innerHTML = bookings.length ? bookings.map(b=>{
+        return `
+          <tr>
+            <td>${b.travelDate || "—"}</td>
+            <td style="font-family:monospace;">${b.id}</td>
+            <td>${b.identityName}<br><span style="color:var(--muted)">${b.identityEmail}</span></td>
+            <td style="font-weight:700; color:var(--gold);">${money(b.total)}</td>
+            <td style="color:var(--muted)">${b.services.join(", ")}${b.hotel ? "<br>+ "+b.hotel : ""}</td>
+          </tr>
+        `;
+      }).join("") : `<tr><td colspan="5" style="color:var(--muted); padding:16px;">No bookings yet.</td></tr>`;
+    }
+
+    function renderAdmin(){
+      const bookings = loadBookings();
+      $("adminBookings").innerHTML = bookings.length ? bookings.slice(0,6).map(b=>{
+        return `
+          <div class="row" style="align-items:flex-start;">
+            <span>
+              <strong>${b.travelDate || "—"}</strong><br>
+              <span style="color:var(--muted); font-size:12px;">${b.identityEmail}</span>
+            </span>
+            <span style="text-align:right;">
+              <span style="font-family:monospace;">${b.id}</span><br>
+              <span style="color:var(--gold); font-weight:700;">${money(b.total)}</span>
+            </span>
+          </div>
+        `;
+      }).join("<div class='divider'></div>") : `<p style="color:var(--muted); font-size:13px;">No bookings yet.</p>`;
+
+      $("adminAvailability").value = state.availabilityMode;
+    }
+
+    /* --------------------------
+       Checkout + Confirmation
+       -------------------------- */
+    function renderCheckoutSummary(){
+      const { total } = calcTotals();
+      $("checkoutTotal").textContent = money(total);
+
+      const travelerCount = Number(state.travelers) || 1;
+      const items = [];
+
+      state.selectedServices.forEach(id=>{
+        const s = SERVICES.find(x=>x.id===id);
+        if (!s) return;
+        const label = s.price===0 ? "Request only" : `${money(s.price)} × ${travelerCount} traveler(s)`;
+        items.push(`<div class="row"><span>${s.name}</span><span>${label}</span></div>`);
+      });
+
+      if (state.selectedHotel){
+        const h = HOTELS.find(x=>x.id===state.selectedHotel);
+        if (h) items.push(`<div class="row"><span>${h.name}</span><span>${money(h.nightly)} × ${state.hotelNights} night(s)</span></div>`);
+      }
+
+      $("checkoutItems").innerHTML = items.join("") || `<p style="color:var(--muted);">No items.</p>`;
+    }
+
+    function renderConfirmation(record){
+      $("confId").textContent = record.id;
+      $("confIdentity").textContent = `${record.identityName} · ${record.identityEmail}`;
+      $("confTotal").textContent = money(record.total);
+
+      const items = record.services.map(name => `<div class="row"><span>${name}</span><span>Included</span></div>`).join("");
+      const hotelRow = record.hotel ? `<div class="row"><span>${record.hotel}</span><span>Added</span></div>` : "";
+      $("confItems").innerHTML = items + hotelRow;
+    }
+
+    /* --------------------------
+       Theme + Sound (Autoplay)
+       -------------------------- */
+    function toggleTheme(){
+      document.body.classList.toggle("light");
+      const isLight = document.body.classList.contains("light");
+      $("themeBtn").textContent = isLight ? "Light Mode" : "Dark Mode";
+      toast(isLight ? "<strong>Light mode.</strong> Soft daytime lobby." : "<strong>Dark mode.</strong> Cinematic night.");
+    }
+
+    // AUTOPLAY AUDIO (best possible across browsers)
+    let soundOn = true;         // default ON
+    let ambience = null;
+
+    function initAmbience(){
+      if (!ambience){
+        ambience = new Audio("./sound.mp3");
+        ambience.loop = true;
+        ambience.volume = 0.22;  // luxury level
+      }
+    }
+
+    async function autoplaySound(){
+      initAmbience();
+      try {
+        await ambience.play();
+        soundOn = true;
+        $("soundBtn").textContent = "Sound Off";
+        // no toast spam on load (keep it elegant)
+      } catch (err){
+        // Browser blocked autoplay: auto-start on first click anywhere
+        soundOn = false;
+        $("soundBtn").textContent = "Sound On";
+        toast("<strong>Sound ready.</strong> Tap anywhere once to begin ambience.");
+        document.addEventListener("click", async function unlock(){
+          initAmbience();
+          try {
+            await ambience.play();
+            soundOn = true;
+            $("soundBtn").textContent = "Sound Off";
+            toast("<strong>Welcome home.</strong> Lobby ambience enabled.");
+          } catch(e) {}
+        }, { once:true });
+      }
+    }
+
+    function toggleSound(){
+      initAmbience();
+      soundOn = !soundOn;
+      $("soundBtn").textContent = soundOn ? "Sound Off" : "Sound On";
+
+      if (soundOn){
+        ambience.play().catch(()=> toast("<strong>Tap once.</strong> Browser requires interaction to play sound."));
+        toast("<strong>Sound on.</strong> Lobby ambience enabled.");
+      } else {
+        ambience.pause();
+        toast("<strong>Sound off.</strong>");
+      }
+    }
+
+    /* --------------------------
+       Navigation
+       -------------------------- */
+    $("navHome").addEventListener("click", ()=> go("view-home"));
+    $("navDashboard").addEventListener("click", ()=> { renderDashboard(); go("view-dashboard"); });
+    $("navAdmin").addEventListener("click", ()=> { renderAdmin(); go("view-admin"); });
+
+    /* --------------------------
+       Home actions
+       -------------------------- */
+    $("startBooking").addEventListener("click", ()=>{
+      state.travelDate = $("homeDate").value || state.travelDate;
+      state.flightNumber = $("homeFlight").value || state.flightNumber;
+      state.travelers = Number($("homeTravelers").value || state.travelers);
+
+      $("travelDate").value = state.travelDate;
+      $("flightNumber").value = state.flightNumber;
+      $("travelers").value = String(state.travelers);
+
+      setStep(1);
+      go("view-book");
+      toast("<strong>Welcome.</strong> Let’s begin your VIP booking.");
+    });
+
+    $("quickBundle").addEventListener("click", ()=>{
+      state.selectedServices = ["vip-lounge","fast-track","meet-greet"];
+      toast("<strong>Curated bundle:</strong> Lounge + Fast-Track + Meet & Greet");
+      $("startBooking").click();
+      setStep(2);
+      renderServicesList();
+      updateSummary();
+    });
+
+    /* --------------------------
+       Wizard controls
+       -------------------------- */
+    $("backBtn").addEventListener("click", ()=>{
+      if (state.step > 1) setStep(state.step - 1);
+    });
+
+    $("nextBtn").addEventListener("click", ()=>{
+      if (state.step === 1){
+        state.travelDate = $("travelDate").value;
+        state.flightNumber = $("flightNumber").value.trim();
+        state.travelers = Number($("travelers").value || 1);
+
+        if (!state.travelDate){
+          toast("<strong>Travel date required.</strong> Please select a date.");
+          return;
+        }
+      }
+      if (state.step === 2){
+        if (state.selectedServices.length === 0){
+          toast("<strong>Select at least one service.</strong> Your concierge can recommend a bundle.");
+          return;
+        }
+      }
+      if (state.step < 4) setStep(state.step + 1);
+    });
+
+    $("travelDate").addEventListener("change", ()=>{ state.travelDate = $("travelDate").value; updateSummary(); });
+    $("flightNumber").addEventListener("input", ()=>{ state.flightNumber = $("flightNumber").value.trim(); updateSummary(); });
+    $("travelers").addEventListener("change", ()=>{ state.travelers = Number($("travelers").value); updateSummary(); });
+
+    $("hotelNights").addEventListener("change", ()=>{
+      state.hotelNights = Number($("hotelNights").value || 1);
+      updateSummary();
+    });
+
+    $("clearHotel").addEventListener("click", ()=>{
+      state.selectedHotel = null;
+      renderHotels();
+      updateSummary();
+      toast("Hotel removed.");
+    });
+
+    /* --------------------------
+       Promo
+       -------------------------- */
+    $("applyPromo").addEventListener("click", ()=>{
+      const code = $("promoCode").value.trim().toUpperCase();
+      if (!code){
+        state.promoCode = "";
+        $("promoMsg").style.color = "var(--muted)";
+        $("promoMsg").textContent = "Promo removed.";
+        updateSummary();
+        return;
+      }
+      if (!PROMOS[code]){
+        $("promoMsg").style.color = "#ffb3b3";
+        $("promoMsg").textContent = "Invalid promo code.";
+        toast("<strong>Invalid promo.</strong> Try AURUM10 or SUITE50.");
+        return;
+      }
+      state.promoCode = code;
+      $("promoMsg").style.color = "var(--gold)";
+      $("promoMsg").textContent = `Applied ${code}.`;
+      toast(`<strong>Promo applied.</strong> ${code}`);
+      updateSummary();
+    });
+
+    /* --------------------------
+       Proceed to checkout
+       -------------------------- */
+    $("goCheckout").addEventListener("click", ()=>{
+      if (!state.travelDate || state.selectedServices.length===0){
+        toast("<strong>Missing details.</strong> Confirm date and services.");
+        return;
+      }
+      renderCheckoutSummary();
+      go("view-checkout");
+      toast("Review policies and confirm identity for receipt.");
+    });
+
+    /* --------------------------
+       Finalize booking (Demo)
+       -------------------------- */
+    $("finalizeBtn").addEventListener("click", ()=>{
+      const name = $("idName").value.trim();
+      const email = $("idEmail").value.trim();
+      const notes = $("idNotes").value.trim();
+
+      const accept = {
+        terms: $("termsAccepted").checked,
+        policy: $("policyAccepted").checked,
+        privacy: $("privacyAccepted").checked
+      };
+
+      $("checkoutError").textContent = "";
+
+      if (!name || !email){
+        $("checkoutError").textContent = "Please provide full name and email for booking identity verification.";
+        return;
+      }
+      if (!(accept.terms && accept.policy && accept.privacy)){
+        $("checkoutError").textContent = "Please accept Terms, Policy, and Privacy to proceed.";
+        return;
+      }
+
+      state.identity = { name, email, notes };
+      state.accept = accept;
+
+      const totals = calcTotals();
+      const id = "AIA-" + Math.random().toString(36).slice(2,8).toUpperCase() + "-" + Date.now().toString().slice(-5);
+
+      const serviceNames = state.selectedServices
+        .map(id=>SERVICES.find(s=>s.id===id)?.name)
+        .filter(Boolean);
+
+      const hotelName = state.selectedHotel ? HOTELS.find(h=>h.id===state.selectedHotel)?.name : null;
+
+      const record = {
+        id,
+        createdAt: new Date().toISOString(),
+        travelDate: state.travelDate,
+        flightNumber: state.flightNumber,
+        travelers: state.travelers,
+        identityName: name,
+        identityEmail: email,
+        notes,
+        services: serviceNames,
+        hotel: hotelName,
+        total: totals.total,
+        audit: {
+          termsAccepted: accept.terms,
+          policyAccepted: accept.policy,
+          privacyAccepted: accept.privacy
+        }
+      };
+
+      addBooking(record);
+      renderConfirmation(record);
+      go("view-confirmation");
+      toast("<strong>Confirmed.</strong> Stored in your dashboard.");
+    });
+
+    /* --------------------------
+       Confirmation actions
+       -------------------------- */
+    $("goDashboard").addEventListener("click", ()=>{
+      renderDashboard();
+      go("view-dashboard");
+    });
+
+    $("newBooking").addEventListener("click", ()=>{
+      state.step = 1;
+      state.selectedServices = [];
+      state.selectedHotel = null;
+      state.promoCode = "";
+      $("promoCode").value = "";
+      $("promoMsg").textContent = "";
+      setStep(1);
+      renderServicesList();
+      renderHotels();
+      updateSummary();
+      go("view-book");
+    });
+
+    /* --------------------------
+       Dashboard actions
+       -------------------------- */
+    $("dashNew").addEventListener("click", ()=>{ go("view-book"); });
+    $("clearData").addEventListener("click", ()=>{
+      localStorage.removeItem("aia_bookings");
+      toast("Demo bookings cleared.");
+      renderDashboard();
+    });
+
+    /* --------------------------
+       Admin tools
+       -------------------------- */
+    $("adminSave").addEventListener("click", ()=>{
+      state.availabilityMode = $("adminAvailability").value;
+      localStorage.setItem("aia_availability", state.availabilityMode);
+      toast("<strong>Admin saved.</strong> Availability simulation updated.");
+    });
+
+    $("adminReset").addEventListener("click", ()=>{
+      state.availabilityMode = "high";
+      localStorage.setItem("aia_availability", state.availabilityMode);
+      $("adminAvailability").value = "high";
+      toast("Admin reset.");
+    });
+
+    /* --------------------------
+       Concierge send
+       -------------------------- */
+    $("chatSend").addEventListener("click", ()=>{
+      const text = $("chatInput").value.trim();
+      if (!text) return;
+      chat.messages.push({ role:"user", text });
+      $("chatInput").value = "";
+      renderChat();
+
+      setTimeout(()=>{
+        const reply = conciergeReply(text);
+        chat.messages.push({ role:"assistant", text: reply });
+        renderChat();
+      }, 450);
+    });
+
+    /* --------------------------
+       Buttons
+       -------------------------- */
+    $("soundBtn").addEventListener("click", toggleSound);
+    $("themeBtn").addEventListener("click", toggleTheme);
+
+    /* --------------------------
+       Init
+       -------------------------- */
+    function init(){
+      renderServicesPreview();
+      renderServicesList();
+      renderHotels();
+      renderChat();
+      updateSummary();
+      setStep(1);
+      $("backBtn").style.display = "none";
+
+      // Autoplay sound (best possible). If blocked, it will start on first click anywhere.
+      autoplaySound();
+    }
+    init();
+  </script>
+</body>
+</html>
